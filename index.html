@@ -55,6 +55,9 @@
   .cta:hover { transform: translateY(-2px); background: #ffffff0d; }
   .cta.primary { background: linear-gradient(100deg, #6366f1, #a855f7); border-color: transparent; color: #fff; box-shadow: 0 14px 36px -12px #8b5cf6; }
   .cta.primary:hover { box-shadow: 0 20px 46px -10px #8b5cf6; }
+  .cta.cv { display: inline-flex; align-items: center; gap: 8px; }
+  .cta.cv svg { width: 17px; height: 17px; transition: transform .3s; }
+  .cta.cv:hover svg { transform: translateY(2px); }
 
   .apps { --gx: clamp(6px, .8vw, 12px); --pd: clamp(20px, 2.4vw, 36px); --cell: calc((100% - var(--gx) * 4) / 5 - .5px);
     position: relative; z-index: 1; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 2.2vw, 30px) var(--gx);
@@ -328,6 +331,7 @@
     <div class="hero-cta">
       <a class="cta primary" href="#contact" data-i18n="contact">Связаться</a>
       <a class="cta" href="#work" data-i18n="viewWork">Смотреть проекты ↓</a>
+      <a class="cta cv" data-cv href="cv/Ilhomjon_Rahimov_CV_RU.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cv">Скачать CV</span></a>
     </div>
   </div>
   <div class="apps" id="apps"></div>
@@ -362,6 +366,7 @@
     <a href="https://www.linkedin.com/in/ilhomjon-rahimov-906815187/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://t.me/jolumba" target="_blank" rel="noopener">Telegram</a>
     <a href="mailto:ilhom4ikdev@gmail.com">Email</a>
+    <a data-cv href="cv/Ilhomjon_Rahimov_CV_RU.pdf" download><span data-i18n="cvShort">CV (PDF)</span></a>
   </div>
   <div class="loc reveal" data-i18n="loc">Душанбе, Таджикистан · Таджикский, русский, английский (B2)</div>
 </section>
@@ -539,6 +544,8 @@ const I18N = {
   heroP: { ru: "6+ лет делаю и поддерживаю продакшн-приложения на Kotlin, Java и Jetpack Compose: банкинг, телеком и агентские проекты. Также пишу под iOS на Swift и SwiftUI.",
            en: "6+ years building and maintaining production apps with Kotlin, Java and Jetpack Compose: banking, telecom and agency projects. I also build for iOS with Swift and SwiftUI." },
   viewWork: { ru: "Смотреть проекты ↓", en: "View projects ↓" },
+  cv: { ru: "Скачать CV", en: "Download CV" },
+  cvShort: { ru: "CV (PDF)", en: "CV (PDF)" },
   scroll: { ru: "Листайте, чтобы посмотреть проекты", en: "Scroll to see the projects" },
   expKicker: { ru: "Опыт", en: "Experience" },
   expTitle: { ru: "6+ лет <em>в продакшене</em>", en: "6+ years <em>in production</em>" },
@@ -583,6 +590,7 @@ function render() {
   document.querySelector('meta[name="description"]').content = t(I18N.metaDesc);
   document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(I18N[el.dataset.i18n]); });
   [...langsw.children].forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  document.querySelectorAll("[data-cv]").forEach(a => { a.href = `cv/Ilhomjon_Rahimov_CV_${lang.toUpperCase()}.pdf`; });
 
   texts.innerHTML = PROJECTS.map((p, i) => `
   <article class="proj" style="--a:${p.a};--b:${p.b}">

@@ -294,25 +294,41 @@
     .scroll { display: none; }
     .fab { top: 14px; right: 14px; padding: 9px 16px; font-size: 13px; }
   }
+  /* ---------- Переключатель языка и приложения в опыте ---------- */
+  .langsw { position: fixed; top: 20px; left: 24px; z-index: 41; display: flex; padding: 4px; border-radius: 999px; background: #14141bcc;
+    border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .langsw button { font: 700 12px Manrope, sans-serif; letter-spacing: .06em; color: var(--muted); background: none; border: 0; padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: color .2s, background .25s; }
+  .langsw button:hover { color: var(--text); }
+  .langsw button.on { background: #fff; color: #111; }
+  .job-app { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 14px 10px 10px; border-radius: 16px; width: fit-content;
+    background: #ffffff08; border: 1px solid var(--line); transition: transform .25s, background .25s, border-color .25s; }
+  .job-app:hover { transform: translateY(-2px); background: #ffffff10; border-color: #ffffff2a; }
+  .job-app img { width: 44px; height: 44px; border-radius: 12px; background: #fff; object-fit: cover; flex: none; box-shadow: 0 10px 22px -10px var(--b); }
+  .job-app small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .job-app strong { display: block; font-size: 15px; color: var(--text); margin-top: 2px; }
+  .job-app em { font-style: normal; color: var(--muted); margin-left: 4px; transition: transform .25s; display: inline-block; }
+  .job-app:hover em { transform: translateX(3px); color: var(--text); }
+  @media (max-width: 900px) { .langsw { top: 14px; left: 14px; } .job-app { margin-top: 14px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<a class="fab" id="fab" href="#contact"><i></i>Связаться</a>
+<div class="langsw" id="langsw"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+<a class="fab" id="fab" href="#contact"><i></i><span data-i18n="contact">Связаться</span></a>
 
 <section class="hero" id="top">
   <div class="hero-text">
-    <div class="status"><i></i>Открыт к предложениям · Душанбе, Таджикистан</div>
-    <h1><span class="ln"><span>Илхомджон Рахимов</span></span><span class="ln"><span>Senior Android Developer</span></span></h1>
-    <p>6+ лет делаю и поддерживаю продакшн-приложения на Kotlin, Java и Jetpack Compose: банкинг, телеком и агентские проекты. Также пишу под iOS на Swift и SwiftUI.</p>
+    <div class="status"><i></i><span data-i18n="status">Открыт к предложениям · Душанбе, Таджикистан</span></div>
+    <h1><span class="ln"><span data-i18n="name">Илхомджон Рахимов</span></span><span class="ln"><span>Senior Android Developer</span></span></h1>
+    <p data-i18n="heroP">6+ лет делаю и поддерживаю продакшн-приложения на Kotlin, Java и Jetpack Compose: банкинг, телеком и агентские проекты. Также пишу под iOS на Swift и SwiftUI.</p>
     <div class="hero-cta">
-      <a class="cta primary" href="#contact">Связаться</a>
-      <a class="cta" href="#work">Смотреть проекты ↓</a>
+      <a class="cta primary" href="#contact" data-i18n="contact">Связаться</a>
+      <a class="cta" href="#work" data-i18n="viewWork">Смотреть проекты ↓</a>
     </div>
   </div>
   <div class="apps" id="apps"></div>
-  <div class="scroll"><i></i>Листайте, чтобы посмотреть проекты</div>
+  <div class="scroll"><i></i><span data-i18n="scroll">Листайте, чтобы посмотреть проекты</span></div>
 </section>
 
 <nav class="nav" id="nav"></nav>
@@ -329,210 +345,286 @@
 </section>
 
 <section class="exp" id="experience">
-  <div class="sec-kicker reveal">Опыт</div>
-  <h2 class="sec-title reveal">6+ лет <em>в продакшене</em></h2>
+  <div class="sec-kicker reveal" data-i18n="expKicker">Опыт</div>
+  <h2 class="sec-title reveal" data-i18n="expTitle">6+ лет <em>в продакшене</em></h2>
   <div class="timeline" id="timeline"></div>
   <div class="skills" id="skills"></div>
 </section>
 
 <section class="contact" id="contact">
-  <h2 class="reveal">Давайте работать<br>вместе</h2>
-  <p class="reveal">Открыт к новым проектам и предложениям. Отвечу в течение дня.</p>
+  <h2 class="reveal" data-i18n="contactTitle">Давайте работать<br>вместе</h2>
+  <p class="reveal" data-i18n="contactP">Открыт к новым проектам и предложениям. Отвечу в течение дня.</p>
   <a class="mail reveal" href="mailto:ilhom4ikdev@gmail.com">ilhom4ikdev@gmail.com</a>
   <div class="socials reveal">
     <a href="https://www.linkedin.com/in/ilhomjon-rahimov-906815187/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://t.me/jolumba" target="_blank" rel="noopener">Telegram</a>
     <a href="mailto:ilhom4ikdev@gmail.com">Email</a>
   </div>
-  <div class="loc reveal">Душанбе, Таджикистан · Таджикский, русский, английский (B2)</div>
+  <div class="loc reveal" data-i18n="loc">Душанбе, Таджикистан · Таджикский, русский, английский (B2)</div>
 </section>
-<footer>© <span id="year"></span> Илхомджон Рахимов</footer>
+<footer>© <span id="year"></span> <span data-i18n="name">Илхомджон Рахимов</span></footer>
 
 <script>
 /* ==================================================================
-   ДАННЫЕ ПРОЕКТОВ — редактируйте здесь.
+   ДАННЫЕ — редактируйте здесь.
+   Текст можно задать строкой (одинаков для обоих языков)
+   или объектом { ru: "...", en: "..." }.
    screens: два экрана на проект (левый и правый телефон).
-   Чтобы показать реальный скриншот, укажите { img: "img/burble-1.png" }
-   (картинка 9:19.5, например 1080×2340). Иначе рисуется макет интерфейса.
    ================================================================== */
 const PROJECTS = [
   {
     name: "BurbleMe", icon: "img/icons/burbleme.png", badge: 3, kind: "prod",
-    tagline: "Приложение для парашютистов и дропзон", company: "BurbleSoftware", period: "Дек 2023 — сейчас",
+    tagline: { ru: "Приложение для парашютистов и дропзон", en: "App for skydivers and dropzones" },
+    company: "BurbleSoftware", period: { ru: "Дек 2023 — сейчас", en: "Dec 2023 — present" },
     a: "#22d3ee", b: "#0e7490",
-    desc: "Продакшн-приложение для скайдайверов: дропзона, погода и ветер, расписание взлётов, логбук прыжков, баланс и билеты, новости команд и лиг.",
-    facts: ["Фичи на Kotlin и Jetpack Compose, переиспользуемые UI-паттерны", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи MX Merchant", "Разбор продакшн-проблем и код-ревью"],
+    desc: { ru: "Продакшн-приложение для скайдайверов: дропзона, погода и ветер, расписание взлётов, логбук прыжков, баланс и билеты, новости команд и лиг.",
+            en: "A production app for skydivers: dropzone info, weather and wind, load schedule, jump logbook, balance and tickets, team and league news." },
+    facts: { ru: ["Фичи на Kotlin и Jetpack Compose, переиспользуемые UI-паттерны", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи MX Merchant", "Разбор продакшн-проблем и код-ревью"],
+             en: ["Features in Kotlin and Jetpack Compose, reusable UI patterns", "Geolocation, aviation and weather data processing", "OAuth, third-party services and MX Merchant payments", "Production issue investigation and code review"] },
     stack: ["Kotlin", "Jetpack Compose", "Room", "Hilt", "Retrofit", "Moshi", "WorkManager", "Firebase"],
     links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=com.burble"]],
     screens: [{ img: "img/burbleme-1.webp" }, { img: "img/burbleme-2.webp" }],
   },
   {
-    name: "Мой Tcell", icon: "img/icons/mytcell.png", kind: "prod",
-    tagline: "Приложение оператора связи", company: "Tcell", period: "Сен 2022 — Дек 2023",
+    name: { ru: "Мой Tcell", en: "My Tcell" }, icon: "img/icons/mytcell.png", kind: "prod",
+    tagline: { ru: "Приложение оператора связи", en: "Mobile operator app" },
+    company: "Tcell", period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
     a: "#c026d3", b: "#7c3aed",
-    desc: "Официальное приложение Tcell: баланс и детали тарифа, остатки интернета, минут и SMS, история пополнений и расходов, мини-приложения.",
-    facts: ["Клиентские фичи и логика приложения на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Работа с backend-командой над фичами и релизами"],
+    desc: { ru: "Официальное приложение Tcell: баланс и детали тарифа, остатки интернета, минут и SMS, история пополнений и расходов, мини-приложения.",
+            en: "The official Tcell app: balance and plan details, remaining data, minutes and SMS, top-up and spending history, mini-apps." },
+    facts: { ru: ["Клиентские фичи и логика приложения на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Работа с backend-командой над фичами и релизами"],
+             en: ["Client features and app logic in Kotlin and Java", "Android UI and backend API integration", "Fixing production issues, stability and UX", "Working with the backend team on features and releases"] },
     stack: ["Kotlin", "Java", "Android SDK", "REST API"],
     links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.tcell.odp"]],
     screens: [{ img: "img/mytcell-1.webp" }, { img: "img/mytcell-2.webp" }],
   },
   {
     name: "ICB Mobile", icon: "img/icons/icb.png", kind: "prod",
-    tagline: "Мобильный банк", company: "Vacuum Agency · клиент ICB Bank", period: "2025 — сейчас",
+    tagline: { ru: "Мобильный банк", en: "Mobile banking" },
+    company: { ru: "Vacuum Agency · клиент ICB Bank", en: "Vacuum Agency · client ICB Bank" }, period: { ru: "2025 — сейчас", en: "2025 — present" },
     a: "#ef4444", b: "#9f1239",
-    desc: "Банковское приложение: электронный счёт и карты, денежные переводы и обмен валют, кредиты и депозиты, оплата по QR.",
-    facts: ["OTP-аутентификация и вход по биометрии / Face ID", "Дополнительные механизмы безопасности для защищённых сценариев", "Интеграция backend API", "Сопровождение, поиск и исправление проблем"],
+    desc: { ru: "Банковское приложение: электронный счёт и карты, денежные переводы и обмен валют, кредиты и депозиты, оплата по QR.",
+            en: "A banking app: e-account and cards, money transfers and currency exchange, loans and deposits, QR payments." },
+    facts: { ru: ["OTP-аутентификация и вход по биометрии / Face ID", "Дополнительные механизмы безопасности для защищённых сценариев", "Интеграция backend API", "Сопровождение, поиск и исправление проблем"],
+             en: ["OTP authentication and biometric / Face ID login", "Additional security mechanisms for protected flows", "Backend API integration", "Maintenance, troubleshooting and fixes"] },
     stack: ["Kotlin", "OTP", "Biometric / Face ID", "REST API"],
     links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.fmfb.mobile"]],
     screens: [{ img: "img/icb-1.webp" }, { img: "img/icb-2.webp" }],
   },
   {
     name: "Avrang", icon: "img/icons/avrang.png", kind: "prod",
-    tagline: "Интернет-магазин электроники", company: "Livo", period: "2020 — 2021",
+    tagline: { ru: "Интернет-магазин электроники", en: "Electronics online store" },
+    company: "Livo", period: "2020 — 2021",
     a: "#f43f5e", b: "#7f1d1d",
-    desc: "Мобильный интернет-магазин: поиск и каталог товаров, акции и клубная карта, карточка товара с выбором характеристик, покупка в 1 клик, избранное и корзина.",
+    desc: { ru: "Мобильный интернет-магазин: поиск и каталог товаров, акции и клубная карта, карточка товара с выбором характеристик, покупка в 1 клик, избранное и корзина.",
+            en: "A mobile online store: product search and catalog, promotions and a club card, product pages with option selection, one-click purchase, favorites and cart." },
     links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.colibri.avrang"]],
     screens: [{ img: "img/avrang-1.webp" }, { img: "img/avrang-2.webp" }],
   },
   {
     name: "Pin to be in", icon: "img/icons/pintobe.png", kind: "prod",
-    tagline: "Фотогеничные места на карте", company: "Davydov Consulting", period: "2021 — 2022",
+    tagline: { ru: "Фотогеничные места на карте", en: "Photogenic places on a map" },
+    company: "Davydov Consulting", period: "2021 — 2022",
     a: "#facc15", b: "#475569",
-    desc: "Каталог красивых мест для фотосессий: карта с пинами, подборки фото для каждой точки, избранные места, фильтры и ночной режим карты.",
+    desc: { ru: "Каталог красивых мест для фотосессий: карта с пинами, подборки фото для каждой точки, избранные места, фильтры и ночной режим карты.",
+            en: "A catalog of beautiful photo-shoot locations: a map with pins, photo collections for every spot, favorite places, filters and a night map mode." },
     links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=com.davydovconsulting.pintobein"]],
     screens: [{ img: "img/pintobe-1.webp" }, { img: "img/pintobe-2.webp" }],
   },
   {
     name: "Revv", icon: "img/icons/revv.svg", kind: "lab",
-    tagline: "Запись поездок и Crew Drive",
+    tagline: { ru: "Запись поездок и Crew Drive", en: "Trip recording and Crew Drive" },
     a: "#8b5cf6", b: "#3b82f6",
-    desc: "Личный проект: работа с GPS и навигацией. Запись поездок со скоростью, расстоянием и маршрутом, общая карта для поездки компанией, SOS и Android Auto.",
-    facts: ["Запись поездки в фоне через foreground service: скорость, расстояние, время", "Фильтрация GPS-скачков, чтобы максимальная скорость была честной", "Crew Drive: общая карта конвоя, SOS и метки полиции в реальном времени", "Android Auto: запись и карта команды на экране автомобиля"],
+    desc: { ru: "Личный проект: работа с GPS и навигацией. Запись поездок со скоростью, расстоянием и маршрутом, общая карта для поездки компанией, SOS и Android Auto.",
+            en: "A personal project exploring GPS and navigation: trip recording with speed, distance and route, a shared map for group drives, SOS and Android Auto." },
+    facts: { ru: ["Запись поездки в фоне через foreground service: скорость, расстояние, время", "Фильтрация GPS-скачков, чтобы максимальная скорость была честной", "Crew Drive: общая карта конвоя, SOS и метки полиции в реальном времени", "Android Auto: запись и карта команды на экране автомобиля"],
+             en: ["Background trip recording via a foreground service: speed, distance, time", "GPS jump filtering so the top speed stays honest", "Crew Drive: shared convoy map, SOS and police markers in real time", "Android Auto: recording and the crew map on the car screen"] },
     stack: ["Kotlin", "Jetpack Compose", "Hilt", "Room", "Firebase", "Google Maps Compose", "Fused Location", "Android Auto"],
     screens: [{ img: "img/revv-1.webp" }, { img: "img/revv-2.webp" }],
   },
   {
     name: "Jolumba Music", icon: "img/icons/jolumba.svg", kind: "lab",
-    tagline: "Эксперимент с аудио и видео",
+    tagline: { ru: "Эксперимент с аудио и видео", en: "An audio and video experiment" },
     a: "#ef4444", b: "#450a0a",
-    desc: "Личный экспериментальный проект: музыкальный плеер с подборками и плейлистами, полноэкранным плеером, очередью «Далее», просмотром видео и загрузкой треков.",
-    facts: ["Воспроизведение аудио и видео", "Плейлисты, очередь воспроизведения и медиатека"],
+    desc: { ru: "Личный экспериментальный проект: музыкальный плеер с подборками и плейлистами, полноэкранным плеером, очередью «Далее», просмотром видео и загрузкой треков.",
+            en: "A personal experimental project: a music player with collections and playlists, a full-screen player, an Up Next queue, video playback and track uploads." },
+    facts: { ru: ["Воспроизведение аудио и видео", "Плейлисты, очередь воспроизведения и медиатека"],
+             en: ["Audio and video playback", "Playlists, playback queue and library"] },
     screens: [{ img: "img/jolumba-1.webp" }, { img: "img/jolumba-2.webp" }],
   },
   {
     name: "JWallet", icon: "img/icons/jwallet.svg", kind: "lab",
-    tagline: "Свой взгляд на мобильный кошелёк",
+    tagline: { ru: "Свой взгляд на мобильный кошелёк", en: "My take on a mobile wallet" },
     a: "#3b5bfd", b: "#a21caf",
-    desc: "Личный экспериментальный проект: собственное видение мобильного кошелька — экран входа с быстрыми действиями, карусель счетов, сканирование QR, переводы и история платежей.",
-    facts: ["Собственный дизайн и UX", "Размытый фон, стеклянные элементы и карусель счетов"],
+    desc: { ru: "Личный экспериментальный проект: собственное видение мобильного кошелька — экран входа с быстрыми действиями, карусель счетов, сканирование QR, переводы и история платежей.",
+            en: "A personal experimental project: my own vision of a mobile wallet — a sign-in screen with quick actions, an account carousel, QR scanning, transfers and payment history." },
+    facts: { ru: ["Собственный дизайн и UX", "Размытый фон, стеклянные элементы и карусель счетов"],
+             en: ["Own design and UX", "Blurred backgrounds, glass elements and an account carousel"] },
     screens: [{ img: "img/jwallet-1.webp" }, { img: "img/jwallet-2.webp" }],
   },
 ];
 
+// app — индекс проекта в PROJECTS, который показывается рядом с местом работы
 const EXPERIENCE = [
-  { company: "Vacuum Agency", role: "Senior Android Developer", period: "2025 — сейчас",
-    points: ["Разработка, поддержка и сопровождение мобильных проектов клиентов агентства", "Поддержка существующих Android-проектов: багфиксы и продакшн-инциденты", "Новые фичи и улучшения по требованиям клиентов и продукта", "Интеграция REST API, систем аутентификации, сторонних SDK и сервисов", "Повышение стабильности, сопровождение релизов, анализ требований с клиентами"],
-    client: { title: "Клиентский проект — ICB Bank", sub: "Банковское приложение · аутентификация и безопасность",
-      points: ["OTP-аутентификация и вход по биометрии / Face ID", "Дополнительные механизмы безопасности и backend API для защищённых сценариев", "Поддержка, поиск и исправление проблем"] } },
-  { company: "BurbleSoftware", role: "Senior Android Developer · BurbleMe", period: "Дек 2023 — сейчас",
-    points: ["Разработка и поддержка BurbleMe — продакшн-приложения для парашютистов", "Android-фичи на Kotlin и Jetpack Compose, современная архитектура", "Room, Hilt, Retrofit, Moshi, WorkManager и Firebase", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи (MX Merchant)", "Разбор продакшн-проблем, стабильность, код-ревью"] },
-  { company: "Tcell", role: "Android Developer · приложение оператора", period: "Сен 2022 — Дек 2023",
-    points: ["Разработка и поддержка приложения телеком-оператора", "Клиентские фичи и логика на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Совместная работа с backend-командой над фичами и релизами"] },
-  { company: "Davydov Consulting", role: "Android Developer · удалённо, Лондон", period: "Дек 2021 — Ноя 2022",
-    points: ["Android-разработка для британской компании в удалённом формате", "Приложение Pin to be in: карта фотогеничных мест с пинами, подборки фото и избранное"] },
-  { company: "Livo", role: "Android Developer", period: "Янв 2020 — Ноя 2021",
-    points: ["Android-разработка в команде, Душанбе", "Интернет-магазин Avrang: каталог и поиск, карточка товара, избранное и корзина"] },
+  { company: "Vacuum Agency", app: 2, role: "Senior Android Developer", period: { ru: "2025 — сейчас", en: "2025 — present" },
+    points: { ru: ["Разработка, поддержка и сопровождение мобильных проектов клиентов агентства", "Поддержка существующих Android-проектов: багфиксы и продакшн-инциденты", "Новые фичи и улучшения по требованиям клиентов и продукта", "Интеграция REST API, систем аутентификации, сторонних SDK и сервисов", "Повышение стабильности, сопровождение релизов, анализ требований с клиентами"],
+              en: ["Developing, supporting and maintaining mobile projects for agency clients", "Supporting existing Android projects: bug fixes and production incidents", "New features and improvements based on client and product requirements", "Integrating REST APIs, authentication systems, third-party SDKs and services", "Improving stability, supporting releases, analyzing requirements with clients"] },
+    client: { title: { ru: "Клиентский проект — ICB Bank", en: "Client project — ICB Bank" },
+      sub: { ru: "Банковское приложение · аутентификация и безопасность", en: "Banking app · authentication and security" },
+      points: { ru: ["OTP-аутентификация и вход по биометрии / Face ID", "Дополнительные механизмы безопасности и backend API для защищённых сценариев", "Поддержка, поиск и исправление проблем"],
+                en: ["OTP authentication and biometric / Face ID login", "Additional security mechanisms and backend APIs for protected flows", "Support, troubleshooting and fixes"] } } },
+  { company: "BurbleSoftware", app: 0, role: "Senior Android Developer · BurbleMe", period: { ru: "Дек 2023 — сейчас", en: "Dec 2023 — present" },
+    points: { ru: ["Разработка и поддержка BurbleMe — продакшн-приложения для парашютистов", "Android-фичи на Kotlin и Jetpack Compose, современная архитектура", "Room, Hilt, Retrofit, Moshi, WorkManager и Firebase", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи (MX Merchant)", "Разбор продакшн-проблем, стабильность, код-ревью"],
+              en: ["Developing and supporting BurbleMe, a production app for skydivers", "Android features in Kotlin and Jetpack Compose, modern architecture", "Room, Hilt, Retrofit, Moshi, WorkManager and Firebase", "Geolocation, aviation and weather data processing", "OAuth, third-party services and payments (MX Merchant)", "Production issue investigation, stability, code review"] } },
+  { company: "Tcell", app: 1, role: { ru: "Android Developer · приложение оператора", en: "Android Developer · operator app" }, period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
+    points: { ru: ["Разработка и поддержка приложения телеком-оператора", "Клиентские фичи и логика на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Совместная работа с backend-командой над фичами и релизами"],
+              en: ["Developing and supporting a telecom operator app", "Client features and logic in Kotlin and Java", "Android UI and backend API integration", "Fixing production issues, stability and UX", "Working with the backend team on features and releases"] } },
+  { company: "Davydov Consulting", app: 4, role: { ru: "Android Developer · удалённо, Лондон", en: "Android Developer · remote, London" }, period: { ru: "Дек 2021 — Ноя 2022", en: "Dec 2021 — Nov 2022" },
+    points: { ru: ["Android-разработка для британской компании в удалённом формате", "Приложение Pin to be in: карта фотогеничных мест с пинами, подборки фото и избранное"],
+              en: ["Remote Android development for a UK company", "Pin to be in app: a map of photogenic places with pins, photo collections and favorites"] } },
+  { company: "Livo", app: 3, role: "Android Developer", period: { ru: "Янв 2020 — Ноя 2021", en: "Jan 2020 — Nov 2021" },
+    points: { ru: ["Android-разработка в команде, Душанбе", "Интернет-магазин Avrang: каталог и поиск, карточка товара, избранное и корзина"],
+              en: ["Android development in a team, Dushanbe", "Avrang online store: catalog and search, product page, favorites and cart"] } },
 ];
 const SKILLS = [
-  ["Основное", ["Kotlin", "Java", "Jetpack Compose", "Android SDK", "Android Jetpack", "Material Design"]],
-  ["Архитектура", ["MVVM", "Clean Architecture", "Repository", "SOLID", "Coroutines", "Flow"]],
-  ["Библиотеки", ["Room", "Retrofit", "Moshi", "Hilt / Dagger", "WorkManager", "Firebase"]],
-  ["API и безопасность", ["REST", "JSON", "OAuth", "OTP", "Biometric / Face ID", "Payments"]],
-  ["Инструменты", ["Git", "GitHub", "Gradle", "Android Studio"]],
+  [{ ru: "Основное", en: "Core" }, ["Kotlin", "Java", "Jetpack Compose", "Android SDK", "Android Jetpack", "Material Design"]],
+  [{ ru: "Архитектура", en: "Architecture" }, ["MVVM", "Clean Architecture", "Repository", "SOLID", "Coroutines", "Flow"]],
+  [{ ru: "Библиотеки", en: "Libraries" }, ["Room", "Retrofit", "Moshi", "Hilt / Dagger", "WorkManager", "Firebase"]],
+  [{ ru: "API и безопасность", en: "API & security" }, ["REST", "JSON", "OAuth", "OTP", "Biometric / Face ID", "Payments"]],
+  [{ ru: "Инструменты", en: "Tools" }, ["Git", "GitHub", "Gradle", "Android Studio"]],
   ["iOS", ["Swift", "SwiftUI", "UIKit"]],
 ];
-const LANGS = [["Таджикский", "родной", 100], ["Русский", "свободно", 88], ["Английский", "B2", 65]];
+const LANGS = [
+  [{ ru: "Таджикский", en: "Tajik" }, { ru: "родной", en: "native" }, 100],
+  [{ ru: "Русский", en: "Russian" }, { ru: "свободно", en: "fluent" }, 88],
+  [{ ru: "Английский", en: "English" }, "B2", 65],
+];
+const STRENGTHS = { ru: ["Kotlin и Compose", "Банкинг и телеком", "Аутентификация и безопасность", "Продакшн-поддержка", "Android + iOS"],
+                    en: ["Kotlin & Compose", "Banking & telecom", "Authentication & security", "Production support", "Android + iOS"] };
 
-/* ================== Шаблоны макетов экранов ================== */
-const SB = () => `<div class="sb"><span>9:41</span><em>5G ▮▮</em></div>`;
-const TPL = {
-  chat: s => `<div class="ui">${SB()}<div class="hdr"><div class="av">${s.with[0]}</div><div><b>${s.with}</b><small>в сети</small></div></div>
-    <div class="msgs">${s.msgs.map(([side, t]) => `<div class="m ${side}">${t}</div>`).join("")}</div>
-    <div class="inp"><span>Сообщение</span><i></i></div></div>`,
-  list: s => `<div class="ui ${s.dark ? "dark" : ""}">${SB()}<div class="h1">${s.title}</div>
-    ${s.search ? `<div class="search">🔍 ${s.search}</div>` : ""}
-    <div>${s.items.map(([ic, b, sm, r]) => `<div class="row"><div class="ic">${ic}</div><div><b>${b}</b><small>${sm}</small></div>${r ? `<span class="r">${r}</span>` : ""}</div>`).join("")}</div></div>`,
-  stats: s => `<div class="ui">${SB()}<div class="big"><small>${s.label}</small><b>${s.value}</b><span class="delta">${s.delta}</span></div>
-    <div class="chart">${s.bars.map((h, i) => `<i class="${i === s.bars.length - 1 ? "" : "dim"}" style="height:${h}%"></i>`).join("")}</div>
-    <div class="days"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-    <div class="tiles">${s.tiles.map(([l, v]) => `<div class="tile"><small>${l}</small><b>${v}</b></div>`).join("")}</div></div>`,
-  player: s => `<div class="ui dark">${SB()}<div class="art">${s.emoji}</div><div class="track"><b>${s.track}</b><small>${s.artist}</small></div>
-    <div class="bar"><i></i></div><div class="times"><span>1:24</span><span>3:42</span></div>
-    <div class="ctrl"><span>⏮</span><span class="play">▶</span><span>⏭</span></div></div>`,
-  map: s => `<div class="ui">${SB()}<div class="map">
-    <div class="road" style="left:0;right:0;top:38%;height:3cqw"></div><div class="road" style="top:0;bottom:0;left:62%;width:3cqw"></div>
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 88 C 30 66, 16 52, 40 46 S 64 30, 70 20 S 84 10, 86 8" stroke="var(--a)" stroke-width="4" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-    <div class="pin" style="left:15%;top:85%;background:var(--b)"></div><div class="pin" style="left:83%;top:5%;background:var(--a)"></div></div>
-    <div class="sheet"><b>${s.title}</b><small>${s.sub}</small><div class="btn">${s.cta}</div></div></div>`,
-  nav: s => `<div class="ui dark navui">${SB()}<div class="turn"><div class="arr">↱</div><div><b>${s.dist}</b><small>${s.street}</small></div></div>
-    <div class="nmap"><div class="rd" style="left:46%;width:8%;top:0;bottom:0"></div><div class="rd" style="left:0;right:0;top:34%;height:7%"></div>
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="300" d="M50 100 L50 37 L100 37" stroke="var(--a)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
-    <div class="me"></div></div>
-    <div class="eta"><div><b>${s.eta}</b><small>прибытие</small></div><div><b>${s.left}</b><small>осталось</small></div><div class="spd">${s.speed}<small>км/ч</small></div></div></div>`,
-  weather: s => `<div class="ui wx">${SB()}<div class="city">${s.city}</div><div class="wxicon">${s.icon}</div><div class="temp">${s.temp}</div><div class="cond">${s.cond}</div>
-    <div class="hourly">${[["Сейчас", "☀️", "21°"], ["15:00", "☀️", "22°"], ["16:00", "⛅", "21°"], ["17:00", "⛅", "19°"], ["18:00", "🌙", "17°"]].map(([t, i, d]) => `<div><span>${t}</span><span>${i}</span><b>${d}</b></div>`).join("")}</div></div>`,
+/* Тексты статичной разметки (элементы с data-i18n) */
+const I18N = {
+  title: { ru: "Илхомджон Рахимов — Senior Android Developer", en: "Ilhomjon Rahimov — Senior Android Developer" },
+  metaDesc: { ru: "Илхомджон Рахимов — Senior Android Developer. Банкинг, телеком и продакшн-приложения на Kotlin и Jetpack Compose.",
+              en: "Ilhomjon Rahimov — Senior Android Developer. Banking, telecom and production apps in Kotlin and Jetpack Compose." },
+  name: { ru: "Илхомджон Рахимов", en: "Ilhomjon Rahimov" },
+  contact: { ru: "Связаться", en: "Contact me" },
+  status: { ru: "Открыт к предложениям · Душанбе, Таджикистан", en: "Open to offers · Dushanbe, Tajikistan" },
+  heroP: { ru: "6+ лет делаю и поддерживаю продакшн-приложения на Kotlin, Java и Jetpack Compose: банкинг, телеком и агентские проекты. Также пишу под iOS на Swift и SwiftUI.",
+           en: "6+ years building and maintaining production apps with Kotlin, Java and Jetpack Compose: banking, telecom and agency projects. I also build for iOS with Swift and SwiftUI." },
+  viewWork: { ru: "Смотреть проекты ↓", en: "View projects ↓" },
+  scroll: { ru: "Листайте, чтобы посмотреть проекты", en: "Scroll to see the projects" },
+  expKicker: { ru: "Опыт", en: "Experience" },
+  expTitle: { ru: "6+ лет <em>в продакшене</em>", en: "6+ years <em>in production</em>" },
+  contactTitle: { ru: "Давайте работать<br>вместе", en: "Let’s work<br>together" },
+  contactP: { ru: "Открыт к новым проектам и предложениям. Отвечу в течение дня.", en: "Open to new projects and offers. I reply within a day." },
+  loc: { ru: "Душанбе, Таджикистан · Таджикский, русский, английский (B2)", en: "Dushanbe, Tajikistan · Tajik, Russian, English (B2)" },
+  myApps: { ru: "Мои приложения", en: "My apps" },
+  yourProject: { ru: "Ваш проект", en: "Your project" },
+  prod: { ru: "● В продакшене", en: "● In production" },
+  lab: { ru: "◆ Личный эксперимент", en: "◆ Personal experiment" },
+  app: { ru: "Приложение", en: "App" },
+  langs: { ru: "Языки", en: "Languages" },
+  edu: { ru: "Образование", en: "Education" },
+  uni: { ru: "Технологический университет Таджикистана", en: "Technological University of Tajikistan" },
+  uniSub: { ru: "Высшее образование · Душанбе", en: "Higher education · Dushanbe" },
+  strengths: { ru: "Сильные стороны", en: "Strengths" },
 };
-const renderScreen = s => s.img ? `<img src="${s.img}" alt="">` : TPL[s.type](s);
+
+/* ================== Язык ================== */
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "ru" || q === "en") return q;
+  try { const s = localStorage.getItem("lang"); if (s === "ru" || s === "en") return s; } catch (e) {}
+  return /^ru\b/i.test(navigator.language || "") ? "ru" : "en";
+})();
+const t = v => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
 
 /* ================== Сборка страницы ================== */
 const N = PROJECTS.length;
 const pad = n => String(n).padStart(2, "0");
-document.getElementById("texts").innerHTML = PROJECTS.map((p, i) => `
-  <article class="proj" style="--a:${p.a};--b:${p.b}">
-    <img class="appicon rv" src="${p.icon}" alt="" loading="lazy">
-    <div class="num rv">${pad(i + 1)} / ${pad(N)}<span class="kind ${p.kind === "lab" ? "lab" : ""}">${p.kind === "lab" ? "◆ Личный эксперимент" : "● В продакшене"}</span></div>
-    <h2 class="rv">${p.name}</h2>
-    <div class="tagline rv">${p.tagline}</div>
-    ${p.company ? `<div class="meta rv">${p.company} · ${p.period}</div>` : ""}
-    <p class="rv">${p.desc}</p>
-    ${p.facts ? `<ul class="facts rv">${p.facts.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
-    ${p.stack ? `<div class="chips rv">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>` : ""}
-    ${p.links ? `<div class="links rv">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>` : ""}
-  </article>`).join("");
-
+const texts = document.getElementById("texts"), nav = document.getElementById("nav"), apps = document.getElementById("apps");
+const timeline = document.getElementById("timeline"), skills = document.getElementById("skills"), langsw = document.getElementById("langsw");
+const renderScreen = s => `<img src="${s.img}" alt="">`;
 const mk = (el, idx) => { el.innerHTML = PROJECTS.map(p => `<div class="scr" style="--a:${p.a};--b:${p.b}">${renderScreen(p.screens[idx])}</div>`).join(""); return [...el.children]; };
 const scrA = mk(document.getElementById("screenA"), 0), scrB = mk(document.getElementById("screenB"), 1);
-const secs = [...document.querySelectorAll(".proj")];
-const nav = document.getElementById("nav");
-nav.innerHTML = PROJECTS.map((p, i) => `<a href="#" data-i="${i}"><i></i>${p.name}</a>`).join("");
-const navLinks = [...nav.children];
-nav.addEventListener("click", e => {
-  const a = e.target.closest("a"); if (!a) return; e.preventDefault();
-  secs[a.dataset.i].scrollIntoView({ behavior: "smooth", block: "center" });
-});
-// Сетка приложений на первом экране
-const apps = document.getElementById("apps");
-apps.innerHTML = `<div class="apps-title">Мои приложения</div>` + PROJECTS.map((p, i) => `
+const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .15 });
+let secs = [], navLinks = [], active = -1;
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = t(I18N.title);
+  document.querySelector('meta[name="description"]').content = t(I18N.metaDesc);
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(I18N[el.dataset.i18n]); });
+  [...langsw.children].forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+
+  texts.innerHTML = PROJECTS.map((p, i) => `
+  <article class="proj" style="--a:${p.a};--b:${p.b}">
+    <img class="appicon rv" src="${p.icon}" alt="" loading="lazy">
+    <div class="num rv">${pad(i + 1)} / ${pad(N)}<span class="kind ${p.kind === "lab" ? "lab" : ""}">${t(I18N[p.kind])}</span></div>
+    <h2 class="rv">${t(p.name)}</h2>
+    <div class="tagline rv">${t(p.tagline)}</div>
+    ${p.company ? `<div class="meta rv">${t(p.company)} · ${t(p.period)}</div>` : ""}
+    <p class="rv">${t(p.desc)}</p>
+    ${p.facts ? `<ul class="facts rv">${t(p.facts).map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
+    ${p.stack ? `<div class="chips rv">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>` : ""}
+    ${p.links ? `<div class="links rv">${p.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
+  </article>`).join("");
+  secs = [...texts.querySelectorAll(".proj")];
+
+  nav.innerHTML = PROJECTS.map((p, i) => `<a href="#" data-i="${i}"><i></i>${t(p.name)}</a>`).join("");
+  navLinks = [...nav.children];
+
+  apps.innerHTML = `<div class="apps-title">${t(I18N.myApps)}</div>` + PROJECTS.map((p, i) => `
   <a class="app" href="#" data-i="${i}" style="--a:${p.a};--b:${p.b};animation-delay:${.45 + i * .08}s">
     <div class="fl" style="animation-delay:${-i * .8}s"><div class="ic img"><img src="${p.icon}" alt="">${p.badge ? `<b class="badge">${p.badge}</b>` : ""}</div></div>
-    <span>${p.name}</span></a>`).join("") + `
-  <a class="app add" href="#contact" style="animation-delay:${.45 + N * .08}s"><div class="fl" style="animation-delay:-4s"><div class="ic">＋</div></div><span>Ваш проект</span></a>`;
-apps.addEventListener("click", e => {
-  const a = e.target.closest(".app[data-i]"); if (!a) return; e.preventDefault();
-  secs[a.dataset.i].scrollIntoView({ behavior: "smooth", block: "center" });
-});
-document.getElementById("timeline").innerHTML = EXPERIENCE.map(j => `
+    <span>${t(p.name)}</span></a>`).join("") + `
+  <a class="app add" href="#contact" style="animation-delay:${.45 + N * .08}s"><div class="fl" style="animation-delay:-4s"><div class="ic">＋</div></div><span>${t(I18N.yourProject)}</span></a>`;
+
+  timeline.innerHTML = EXPERIENCE.map(j => {
+    const p = PROJECTS[j.app];
+    return `
   <div class="job reveal">
-    <div class="when"><b>${j.company}</b>${j.period}</div>
-    <div><h3><span>${j.role}</span></h3><ul>${j.points.map(x => `<li>${x}</li>`).join("")}</ul>
-    ${j.client ? `<div class="client"><b>${j.client.title}</b><small>${j.client.sub}</small><ul>${j.client.points.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>
-  </div>`).join("");
-document.getElementById("skills").innerHTML = SKILLS.map(([t, xs]) => `<div class="sk reveal"><h4>${t}</h4><div>${xs.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("") +
-  `<div class="sk reveal"><h4>Языки</h4>${LANGS.map(([l, lv, w]) => `<div class="lang"><span>${l}</span><em>${lv}</em></div><div class="bar2"><i style="--w:${w}%"></i></div>`).join("")}</div>
-   <div class="sk reveal edu"><h4>Образование</h4><b>Технологический университет Таджикистана</b><span>Высшее образование · Душанбе</span></div>
-   <div class="sk reveal"><h4>Сильные стороны</h4><div>${["Kotlin и Compose", "Банкинг и телеком", "Аутентификация и безопасность", "Продакшн-поддержка", "Android + iOS"].map(x => `<span>${x}</span>`).join("")}</div></div>`;
-const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .15 });
-document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
+    <div class="when"><b>${j.company}</b>${t(j.period)}
+      ${p ? `<a class="job-app" href="#" data-i="${j.app}" style="--b:${p.b}"><img src="${p.icon}" alt="" loading="lazy"><span><small>${t(I18N.app)}</small><strong>${t(p.name)}<em>→</em></strong></span></a>` : ""}</div>
+    <div><h3><span>${t(j.role)}</span></h3><ul>${t(j.points).map(x => `<li>${x}</li>`).join("")}</ul>
+    ${j.client ? `<div class="client"><b>${t(j.client.title)}</b><small>${t(j.client.sub)}</small><ul>${t(j.client.points).map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>
+  </div>`; }).join("");
+
+  skills.innerHTML = SKILLS.map(([h, xs]) => `<div class="sk reveal"><h4>${t(h)}</h4><div>${xs.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("") +
+    `<div class="sk reveal"><h4>${t(I18N.langs)}</h4>${LANGS.map(([l, lv, w]) => `<div class="lang"><span>${t(l)}</span><em>${t(lv)}</em></div><div class="bar2"><i style="--w:${w}%"></i></div>`).join("")}</div>
+     <div class="sk reveal edu"><h4>${t(I18N.edu)}</h4><b>${t(I18N.uni)}</b><span>${t(I18N.uniSub)}</span></div>
+     <div class="sk reveal"><h4>${t(I18N.strengths)}</h4><div>${t(STRENGTHS).map(x => `<span>${x}</span>`).join("")}</div></div>`;
+
+  [...timeline.children, ...skills.children].forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
+  active = -1;
+}
+
+document.querySelectorAll("#experience > .reveal, #contact .reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
+render();
+
+// Переход к секции проекта из боковой навигации, сетки приложений и карточек опыта
+const goTo = e => {
+  const a = e.target.closest("[data-i]"); if (!a) return; e.preventDefault();
+  secs[a.dataset.i].scrollIntoView({ behavior: "smooth", block: "center" });
+};
+nav.addEventListener("click", goTo);
+apps.addEventListener("click", goTo);
+timeline.addEventListener("click", goTo);
+langsw.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.l === lang) return;
+  // Сохраняем позицию: запоминаем элемент у верха экрана и возвращаемся к нему после перерисовки
+  const y = scrollY, sec = secs.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .5);
+  const inWork = secs.length && secs[0].getBoundingClientRect().top < innerHeight * .5 && secs[N - 1].getBoundingClientRect().bottom > innerHeight * .5;
+  const off = inWork ? secs[sec].getBoundingClientRect().top : 0;
+  lang = b.dataset.l;
+  try { localStorage.setItem("lang", lang); } catch (err) {}
+  const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u);
+  render();
+  document.querySelectorAll("#timeline .reveal, #skills .reveal").forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); });
+  if (inWork) scrollTo({ top: scrollY + secs[sec].getBoundingClientRect().top - off, behavior: "instant" }); else scrollTo({ top: y, behavior: "instant" });
+});
+
 const fab = document.getElementById("fab"), hero = document.getElementById("top"), contact = document.getElementById("contact");
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -562,7 +654,7 @@ function place(list, q, dir) {
   });
 }
 
-let qa = 0, qb = 0, active = -1;
+let qa = 0, qb = 0;
 function tick() {
   const mobile = innerWidth <= 900;
   const anchor = innerHeight * (mobile ? .64 : .5);

@@ -300,7 +300,8 @@
   .langsw button { font: 700 12px Manrope, sans-serif; letter-spacing: .06em; color: var(--muted); background: none; border: 0; padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: color .2s, background .25s; }
   .langsw button:hover { color: var(--text); }
   .langsw button.on { background: #fff; color: #111; }
-  .job-app { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 14px 10px 10px; border-radius: 16px; width: fit-content;
+  .job-apps { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .job-app { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; width: fit-content;
     background: #ffffff08; border: 1px solid var(--line); transition: transform .25s, background .25s, border-color .25s; }
   .job-app:hover { transform: translateY(-2px); background: #ffffff10; border-color: #ffffff2a; }
   .job-app img { width: 44px; height: 44px; border-radius: 12px; background: #fff; object-fit: cover; flex: none; box-shadow: 0 10px 22px -10px var(--b); }
@@ -308,7 +309,7 @@
   .job-app strong { display: block; font-size: 15px; color: var(--text); margin-top: 2px; }
   .job-app em { font-style: normal; color: var(--muted); margin-left: 4px; transition: transform .25s; display: inline-block; }
   .job-app:hover em { transform: translateX(3px); color: var(--text); }
-  @media (max-width: 900px) { .langsw { top: 14px; left: 14px; } .job-app { margin-top: 14px; } }
+  @media (max-width: 900px) { .langsw { top: 14px; left: 14px; } .job-apps { flex-direction: row; flex-wrap: wrap; margin-top: 14px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -422,6 +423,18 @@ const PROJECTS = [
     screens: [{ img: "img/avrang-1.webp" }, { img: "img/avrang-2.webp" }],
   },
   {
+    name: "Robita", icon: "img/icons/robita.png", kind: "prod",
+    tagline: { ru: "Карточки для общения людей с аутизмом", en: "Communication cards for people with autism" },
+    company: "Livo", period: "2021",
+    a: "#60a5fa", b: "#1e3a8a",
+    desc: { ru: "Приложение альтернативной и дополнительной коммуникации для детей и взрослых с расстройствами аутистического спектра. Сделано для ОО «ИРОДА» (Инициатива родителей детей с аутизмом, Таджикистан) в рамках проекта «Digital Communication and Respite Care».",
+            en: "An augmentative and alternative communication app for children and adults on the autism spectrum. Built for IRODA, a Tajik parents’ initiative for children with autism, as part of the “Digital Communication and Respite Care” project." },
+    facts: { ru: ["Карточки с озвучкой на русском и таджикском языках", "Категории: фразы, вопросы, эмоции, «я хочу», ежедневные действия", "Свои карточки: фото, название, категория и запись собственного голоса", "Крупный, контрастный интерфейс, понятный без чтения"],
+             en: ["Voiced cards in Russian and Tajik", "Categories: phrases, questions, emotions, “I want”, daily activities", "Custom cards: photo, title, category and your own recorded voice", "Large, high-contrast UI that works without reading"] },
+    stack: ["Kotlin", "Android SDK", { ru: "Аудио и запись голоса", en: "Audio & voice recording" }],
+    screens: [{ img: "img/robita-1.webp" }, { img: "img/robita-2.webp" }],
+  },
+  {
     name: "Pin to be in", icon: "img/icons/pintobe.png", kind: "prod",
     tagline: { ru: "Фотогеничные места на карте", en: "Photogenic places on a map" },
     company: "Davydov Consulting", period: "2021 — 2022",
@@ -464,27 +477,27 @@ const PROJECTS = [
   },
 ];
 
-// app — индекс проекта в PROJECTS, который показывается рядом с местом работы
+// apps — индексы проектов в PROJECTS, которые показываются рядом с местом работы
 const EXPERIENCE = [
-  { company: "Vacuum Agency", app: 2, role: "Senior Android Developer", period: { ru: "2025 — сейчас", en: "2025 — present" },
+  { company: "Vacuum Agency", apps: [2], role: "Senior Android Developer", period: { ru: "2025 — сейчас", en: "2025 — present" },
     points: { ru: ["Разработка, поддержка и сопровождение мобильных проектов клиентов агентства", "Поддержка существующих Android-проектов: багфиксы и продакшн-инциденты", "Новые фичи и улучшения по требованиям клиентов и продукта", "Интеграция REST API, систем аутентификации, сторонних SDK и сервисов", "Повышение стабильности, сопровождение релизов, анализ требований с клиентами"],
               en: ["Developing, supporting and maintaining mobile projects for agency clients", "Supporting existing Android projects: bug fixes and production incidents", "New features and improvements based on client and product requirements", "Integrating REST APIs, authentication systems, third-party SDKs and services", "Improving stability, supporting releases, analyzing requirements with clients"] },
     client: { title: { ru: "Клиентский проект — ICB Bank", en: "Client project — ICB Bank" },
       sub: { ru: "Банковское приложение · аутентификация и безопасность", en: "Banking app · authentication and security" },
       points: { ru: ["OTP-аутентификация и вход по биометрии / Face ID", "Дополнительные механизмы безопасности и backend API для защищённых сценариев", "Поддержка, поиск и исправление проблем"],
                 en: ["OTP authentication and biometric / Face ID login", "Additional security mechanisms and backend APIs for protected flows", "Support, troubleshooting and fixes"] } } },
-  { company: "BurbleSoftware", app: 0, role: "Senior Android Developer · BurbleMe", period: { ru: "Дек 2023 — сейчас", en: "Dec 2023 — present" },
+  { company: "BurbleSoftware", apps: [0], role: "Senior Android Developer · BurbleMe", period: { ru: "Дек 2023 — сейчас", en: "Dec 2023 — present" },
     points: { ru: ["Разработка и поддержка BurbleMe — продакшн-приложения для парашютистов", "Android-фичи на Kotlin и Jetpack Compose, современная архитектура", "Room, Hilt, Retrofit, Moshi, WorkManager и Firebase", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи (MX Merchant)", "Разбор продакшн-проблем, стабильность, код-ревью"],
               en: ["Developing and supporting BurbleMe, a production app for skydivers", "Android features in Kotlin and Jetpack Compose, modern architecture", "Room, Hilt, Retrofit, Moshi, WorkManager and Firebase", "Geolocation, aviation and weather data processing", "OAuth, third-party services and payments (MX Merchant)", "Production issue investigation, stability, code review"] } },
-  { company: "Tcell", app: 1, role: { ru: "Android Developer · приложение оператора", en: "Android Developer · operator app" }, period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
+  { company: "Tcell", apps: [1], role: { ru: "Android Developer · приложение оператора", en: "Android Developer · operator app" }, period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
     points: { ru: ["Разработка и поддержка приложения телеком-оператора", "Клиентские фичи и логика на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Совместная работа с backend-командой над фичами и релизами"],
               en: ["Developing and supporting a telecom operator app", "Client features and logic in Kotlin and Java", "Android UI and backend API integration", "Fixing production issues, stability and UX", "Working with the backend team on features and releases"] } },
-  { company: "Davydov Consulting", app: 4, role: { ru: "Android Developer · удалённо, Лондон", en: "Android Developer · remote, London" }, period: { ru: "Дек 2021 — Ноя 2022", en: "Dec 2021 — Nov 2022" },
+  { company: "Davydov Consulting", apps: [5], role: { ru: "Android Developer · удалённо, Лондон", en: "Android Developer · remote, London" }, period: { ru: "Дек 2021 — Ноя 2022", en: "Dec 2021 — Nov 2022" },
     points: { ru: ["Android-разработка для британской компании в удалённом формате", "Приложение Pin to be in: карта фотогеничных мест с пинами, подборки фото и избранное"],
               en: ["Remote Android development for a UK company", "Pin to be in app: a map of photogenic places with pins, photo collections and favorites"] } },
-  { company: "Livo", app: 3, role: "Android Developer", period: { ru: "Янв 2020 — Ноя 2021", en: "Jan 2020 — Nov 2021" },
-    points: { ru: ["Android-разработка в команде, Душанбе", "Интернет-магазин Avrang: каталог и поиск, карточка товара, избранное и корзина"],
-              en: ["Android development in a team, Dushanbe", "Avrang online store: catalog and search, product page, favorites and cart"] } },
+  { company: "Livo", apps: [3, 4], role: "Android Developer", period: { ru: "Янв 2020 — Ноя 2021", en: "Jan 2020 — Nov 2021" },
+    points: { ru: ["Android-разработка в команде, Душанбе", "Интернет-магазин Avrang: каталог и поиск, карточка товара, избранное и корзина", "Robita: карточки с озвучкой для общения людей с аутизмом, для ОО «ИРОДА»"],
+              en: ["Android development in a team, Dushanbe", "Avrang online store: catalog and search, product page, favorites and cart", "Robita: voiced communication cards for people with autism, built for IRODA"] } },
 ];
 const SKILLS = [
   [{ ru: "Основное", en: "Core" }, ["Kotlin", "Java", "Jetpack Compose", "Android SDK", "Android Jetpack", "Material Design"]],
@@ -567,7 +580,7 @@ function render() {
     ${p.company ? `<div class="meta rv">${t(p.company)} · ${t(p.period)}</div>` : ""}
     <p class="rv">${t(p.desc)}</p>
     ${p.facts ? `<ul class="facts rv">${t(p.facts).map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
-    ${p.stack ? `<div class="chips rv">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>` : ""}
+    ${p.stack ? `<div class="chips rv">${p.stack.map(s => `<span>${t(s)}</span>`).join("")}</div>` : ""}
     ${p.links ? `<div class="links rv">${p.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
   </article>`).join("");
   secs = [...texts.querySelectorAll(".proj")];
@@ -578,15 +591,15 @@ function render() {
   apps.innerHTML = `<div class="apps-title">${t(I18N.myApps)}</div>` + PROJECTS.map((p, i) => `
   <a class="app" href="#" data-i="${i}" style="--a:${p.a};--b:${p.b};animation-delay:${.45 + i * .08}s">
     <div class="fl" style="animation-delay:${-i * .8}s"><div class="ic img"><img src="${p.icon}" alt="">${p.badge ? `<b class="badge">${p.badge}</b>` : ""}</div></div>
-    <span>${t(p.name)}</span></a>`).join("") + `
-  <a class="app add" href="#contact" style="animation-delay:${.45 + N * .08}s"><div class="fl" style="animation-delay:-4s"><div class="ic">＋</div></div><span>${t(I18N.yourProject)}</span></a>`;
+    <span>${t(p.name)}</span></a>`).join("");
 
   timeline.innerHTML = EXPERIENCE.map(j => {
-    const p = PROJECTS[j.app];
+    const jobApps = (j.apps || []).map(i => { const p = PROJECTS[i];
+      return `<a class="job-app" href="#" data-i="${i}" style="--b:${p.b}"><img src="${p.icon}" alt="" loading="lazy"><span><small>${t(I18N.app)}</small><strong>${t(p.name)}<em>→</em></strong></span></a>`; }).join("");
     return `
   <div class="job reveal">
     <div class="when"><b>${j.company}</b>${t(j.period)}
-      ${p ? `<a class="job-app" href="#" data-i="${j.app}" style="--b:${p.b}"><img src="${p.icon}" alt="" loading="lazy"><span><small>${t(I18N.app)}</small><strong>${t(p.name)}<em>→</em></strong></span></a>` : ""}</div>
+      ${jobApps ? `<div class="job-apps">${jobApps}</div>` : ""}</div>
     <div><h3><span>${t(j.role)}</span></h3><ul>${t(j.points).map(x => `<li>${x}</li>`).join("")}</ul>
     ${j.client ? `<div class="client"><b>${t(j.client.title)}</b><small>${t(j.client.sub)}</small><ul>${t(j.client.points).map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>
   </div>`; }).join("");

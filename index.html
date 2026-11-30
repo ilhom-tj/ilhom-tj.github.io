@@ -1,591 +1,603 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <title>Bittanto - Creative Resume HTML5 Responsive Template</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width">
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Илхомджон Рахимов — Senior Android Developer</title>
+<meta name="description" content="Илхомджон Рахимов — Senior Android Developer. Банкинг, телеком и продакшн-приложения на Kotlin и Jetpack Compose.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b10">
+<link rel="canonical" href="https://ilhom-tj.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilhom-tj.github.io/">
+<meta property="og:title" content="Илхомджон Рахимов — Senior Android Developer">
+<meta property="og:description" content="6+ лет в продакшене: банкинг, телеком, мессенджеры. Kotlin, Jetpack Compose.">
+<meta property="og:image" content="https://ilhom-tj.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b10;
+    --text: #f3f3f6;
+    --muted: #8d8d9c;
+    --line: #ffffff14;
+    --pw: min(16.5vw, 33vh, 290px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
 
-        <!-- Start Include All CSS -->
-        <link rel="stylesheet" href="assets/css/bootstrap.css"/>
-        <link rel="stylesheet" href="assets/css/animate.css"/>
-        <link rel="stylesheet" href="assets/css/stroke-gap-icons.css"/>
-        <link rel="stylesheet" href="assets/css/icofont.css"/>
-        <link rel="stylesheet" href="assets/css/flaticon.css"/>
-        <link rel="stylesheet" href="assets/css/Interest.css">
-        <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
-        <link rel="stylesheet" href="assets/css/owl.theme.default.min.css">
-        <link rel="stylesheet" href="assets/css/lightslider.css">
-        <link rel="stylesheet" href="assets/css/jquery.mCustomScrollbar.css">
-        
-        <link rel="stylesheet" href="assets/css/preset.css"/>
-        <link rel="stylesheet" href="assets/css/ignore_for_wp.css"/>
-        <link rel="stylesheet" href="assets/css/theme.css"/>
-        <link rel="stylesheet" href="assets/css/responsive.css"/>
-        <link rel="stylesheet" href="assets/css/light.css"/>
-        <!-- End Include All CSS -->
+  /* ---------- Hero ---------- */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 4vw; padding: 90px 8vw; position: relative; overflow: hidden; }
+  .hero-text { position: relative; z-index: 1; }
+  .hero::before { content: ""; position: absolute; width: 60vmax; height: 60vmax; right: -20vmax; top: -20vmax; border-radius: 50%;
+    background: radial-gradient(#6366f155, transparent 65%); filter: blur(40px); }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px #22c55e30; }
+  .hero h1 { font-family: Unbounded, sans-serif; font-size: clamp(40px, 6.2vw, 104px); line-height: .95; letter-spacing: -.04em; font-weight: 800; }
+  .hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+  .hero h1 .ln span { display: inline-block; animation: rise 1.2s cubic-bezier(.2, .9, .1, 1) both; }
+  .hero h1 .ln:nth-child(2) { font-size: .5em; }
+  .hero h1 .ln:nth-child(2) span { animation-delay: .1s; background: linear-gradient(90deg, #818cf8, #e879f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: clamp(17px, 1.6vw, 22px); color: var(--muted); max-width: 560px; margin-top: 28px; animation: fade 1.2s .4s both; }
+  .scroll { position: absolute; bottom: 36px; left: 8vw; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); animation: fade 1s .8s both; }
+  .scroll i { width: 22px; height: 36px; border: 2px solid #ffffff40; border-radius: 12px; position: relative; }
+  .scroll i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: wheel 1.6s infinite; }
+  .hero-cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; animation: fade 1.2s .55s both; }
+  .cta { padding: 15px 26px; border-radius: 14px; font-weight: 700; font-size: 15px; border: 1px solid #ffffff26; transition: transform .25s, box-shadow .3s, background .2s; }
+  .cta:hover { transform: translateY(-2px); background: #ffffff0d; }
+  .cta.primary { background: linear-gradient(100deg, #6366f1, #a855f7); border-color: transparent; color: #fff; box-shadow: 0 14px 36px -12px #8b5cf6; }
+  .cta.primary:hover { box-shadow: 0 20px 46px -10px #8b5cf6; }
 
-        <!-- Favicon Icon -->
-        <link rel="icon"  type="image/png" href="assets/images/favicon.png">
-        <!-- Favicon Icon -->
-    </head>
-    <body class="dark">
-        
-        <!-- Preloader Start -->
-        <div class="preloader">
-            <div class="preloader-inner">
-                <div class="preloader-box">
-                    <div class="letter">L</div>
-                    <div class="letter">O</div>
-                    <div class="letter">A</div>
-                    <div class="letter">D</div>
-                    <div class="letter">I</div>
-                    <div class="letter">N</div>
-                    <div class="letter">G</div>
-                </div>
-            </div>
-        </div>
-        <!-- Preloader End -->
-        
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 profileColumn">
-                    <div class="profileSidebar">
-                        <div class="psHeader">
-                            <svg preserveAspectRatio="none" viewBox="0 0 100 100">
-                                <polygon points="0 20, 100 20, 0 100" opacity=".65"></polygon>
-                            </svg>
-                            <svg class="svg2" preserveAspectRatio="none" viewBox="0 0 100 120">
-                                <polygon points="0 20, 100 20, 15 120" opacity=".8"></polygon>
-                            </svg>
-                            <div class="psContent">
-                                <h3>Linda M. Bellamy</h3>
-                                <span>Sr. Developer</span>
-                            </div>
-                        </div>
-                        <div class="psPhoto">
-                            <img src="assets/images/home_01/1.jpg" alt=""/>
-                            <div class="psSocial">
-                                <a href="https://facebook.com" target="_blank" class="fac"><i class="icofont-facebook"></i></a>
-                                <a href="https://twitter.com" target="_blank" class="twi"><i class="icofont-twitter"></i></a>
-                                <a href="https://dribbble.com/" target="_blank" class="dri"><i class="icofont-dribbble"></i></a>
-                                <a href="https://www.instagram.com/" target="_blank" class="ins"><i class="icofont-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="psSkills">
-                            <div class="pssBox" data-count="85">
-                                <div class="pssbCount">85.</div>
-                                <h5>Backend Development</h5>
-                                <div class="pssbBars"><div class="pssbBar" style="width: 0%;"></div></div>
-                            </div>
-                            <div class="pssBox" data-count="92">
-                                <div class="pssbCount">92.</div>
-                                <h5>Frontend Development</h5>
-                                <div class="pssbBars"><div class="pssbBar gr2" style="width: 0%;"></div></div>
-                            </div>
-                            <div class="pssBox" data-count="71">
-                                <div class="pssbCount">71.</div>
-                                <h5>Illustration</h5>
-                                <div class="pssbBars"><div class="pssbBar gr3" style="width: 0%;"></div></div>
-                            </div>
-                        </div>
-                        <div class="psFooter">
-                            <a href="javascript:void(0);" class="btt_btn only_icon btt_reverse"><span><i class="icon icon-DownloadCloud"></i></span></a>
-                            <a href="contact.html" class="btt_btn"><span><i class="icon icon-Bag"></i> Hire Me</span></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-8 contentColumn">
-                    <header class="header clearfix">
-                        <a href="javascript:void(0)" class="menu_btn"><i class="icofont-navigation-menu"></i>Menu</a>
-                        <nav class="mainMenu">
-                            <ul class="clearfix">
-                                <li class="active"><a href="index.html"><i class="icon icon-House"></i><span>Home</span></a></li>
-                                <li><a href="resume.html"><i class="icon icon-User"></i><span>Resume</span></a></li>
-                                <li><a href="portfolio.html"><i class="icon icon-Bulb"></i><span>Portfolio</span></a></li>
-                                <li><a href="blog.html"><i class="icon icon-ClipboardText"></i><span>Blog</span></a></li>
-                                <li><a href="contact.html"><i class="icon icon-Imbox"></i><span>Contact</span></a></li>
-                            </ul>
-                        </nav>
-                        <a href="#" class="sidebarToggler"><span><span></span><span></span><span></span></span></a>
-                    </header>
-                    <div class="sidebar">
-                        <a href="javascript:void(0);" class="widget_closer"><i class="icofont-close-line"></i></a>
-                        <div class="widget widget-search">
-                            <h3 class="widget_title">Search</h3>
-                            <form method="post" action="#" class="search_form">
-                                <input type="text" name="s" placeholder="Enter Keword">
-                                <button type="submit"><i class="icon icon-Search"></i></button>
-                            </form>
-                        </div>
-                        <div class="widget widget-search">
-                            <h3 class="widget_title">Categories</h3>
-                            <ul>
-                                <li><a href="blog.html">Web</a>(18)</li>
-                                <li><a href="blog.html">Startup</a>(11)</li>
-                                <li><a href="blog.html">Branding</a>(17)</li>
-                                <li><a href="blog.html">UI UX</a>(23)</li>
-                                <li><a href="blog.html">Agency</a>(19)</li>
-                            </ul>
-                        </div>
-                        <div class="widget">
-                            <h3 class="widget_title">
-                                Recent Posts
-                            </h3>
-                            <div class="singleRecent">
-                                <img src="assets/images/blog/7.jpg" alt="">
-                                <span>01 Apr, 2021</span>
-                                <a href="single_blog.html">
-                                    Create your next web site with Unity.
-                                </a>
-                            </div>
-                            <div class="singleRecent">
-                                <img src="assets/images/blog/8.jpg" alt="">
-                                <span>31 Mar, 2021</span>
-                                <a href="single_blog.html">
-                                    Truly unique hundreds of elements.
-                                </a>
-                            </div>
-                            <div class="singleRecent">
-                                <img src="assets/images/blog/9.jpg" alt="">
-                                <span>26 Mar, 2021</span>
-                                <a href="single_blog.html">
-                                    Easily create unlimited amount of custom.
-                                </a>
-                            </div>
-                        </div>
-                        <div class="widget">
-                            <h3 class="widget_title">Tags</h3>
-                            <div class="tabclouds">
-                                <a href="blog.html">Web Design</a>
-                                <a href="blog.html">Development</a>
-                                <a href="blog.html">CSS</a>
-                                <a href="blog.html">Studio</a>
-                                <a href="blog.html">Award</a>
-                                <a href="blog.html">Mobile</a>
-                                <a href="blog.html">IOS</a>
-                                <a href="blog.html">IOS</a>
-                                <a href="blog.html">UI / UX</a>
-                                <a href="blog.html">Portfolio</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="sidebarOverlay"></div>
-                    <div class="bodyContent">
-                        <div class="pageCointainer">
-                            <section class="comonSection aboutSection">
-                                <div class="container-fluid">
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <h2 class="sectionTitle">About Info</h2>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="row">
-                                                <div class="col-lg-6">
-                                                    <div class="icon_box_01">
-                                                        <i class="icon icon-User"></i>
-                                                        <h3>My Name</h3>
-                                                        <p>K. Melissa Caroll</p>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="icon_box_01">
-                                                        <i class="icon icon-Calculator"></i>
-                                                        <h3>My Age</h3>
-                                                        <p>32 Years 241 Days</p>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="icon_box_01">
-                                                        <i class="icon icon-Mail"></i>
-                                                        <h3>Email Address</h3>
-                                                        <p>k.melissa@caroll.me</p>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="icon_box_01">
-                                                        <i class="icon icon-Phone"></i>
-                                                        <h3>Phone Number</h3>
-                                                        <p>1.800.987.6987</p>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="icon_box_01">
-                                                        <i class="icon icon-Pointer"></i>
-                                                        <h3>Address</h3>
-                                                        <p><a href="https://www.google.com/maps/place/189+Lodge+Ave,+Dagenham+RM8+2HQ,+UK/@51.5438977,0.1111455,17z/data=!3m1!4b1!4m5!3m4!1s0x47d8a5c65f86bfd1:0x9f6ccecbee08b740!8m2!3d51.5438944!4d0.1133342" target="_blank">Click Here to View Map.</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt30">
-                                        <div class="col-lg-12">
-                                            <h2 class="sectionTitle mb22">Short Bio</h2>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-6">
-                                            <div class="abContent">
-                                                <p>
-                                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                                                    Quis ipsum suspendisse ultrices gravida risus commodo. Quis ipsum suspendisse ultrices gravida.
-                                                </p>
-                                                <p>
-                                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                                    <a href="#" class="fw_500">ut labore et dolore magna</a> aliqua. 
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <div class="abContent">
-                                                <p class="mb27">
-                                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                                </p>
-                                                <img class="signImg" src="assets/images/home_01/3.png" alt=""/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt52">
-                                        <div class="col-lg-12">
-                                            <h2 class="sectionTitle">What I Do?</h2>
-                                        </div>
-                                    </div>
-                                    <div class="row itemMb30">
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_02">
-                                                <div class="i_div">
-                                                    <i class="icon icon-Settings"></i>
-                                                </div>
-                                                <h3><a href="javascript:void(0);">Web Development</a></h3>
-                                                <h5>from scratch</h5>
-                                                <p>
-                                                    Sunt explicabo. Nemo enim ipsam voluptatem quia sit voluptas aspernatur.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_02">
-                                                <div class="i_div">
-                                                    <i class="icon icon-Pen"></i>
-                                                </div>
-                                                <h3><a href="javascript:void(0);">UX recherche</a></h3>
-                                                <h5>data collection</h5>
-                                                <p>
-                                                    Sunt explicabo. Nemo enim ipsam voluptatem quia sit voluptas aspernatur.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_02">
-                                                <div class="i_div">
-                                                    <i class="icon icon-Layers"></i>
-                                                </div>
-                                                <h3><a href="javascript:void(0);">UI design</a></h3>
-                                                <h5>creativ design</h5>
-                                                <p>
-                                                    Sunt explicabo. Nemo enim ipsam voluptatem quia sit voluptas aspernatur.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_02">
-                                                <div class="i_div">
-                                                    <i class="icon icon-Phone"></i>
-                                                </div>
-                                                <h3><a href="javascript:void(0);">Application</a></h3>
-                                                <h5>stand alone</h5>
-                                                <p>
-                                                    Sunt explicabo. Nemo enim ipsam voluptatem quia sit voluptas aspernatur.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_02">
-                                                <div class="i_div">
-                                                    <i class="icon icon-Share"></i>
-                                                </div>
-                                                <h3><a href="javascript:void(0);">Social Media</a></h3>
-                                                <h5>digital product</h5>
-                                                <p>
-                                                    Sunt explicabo. Nemo enim ipsam voluptatem quia sit voluptas aspernatur.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_02">
-                                                <div class="i_div">
-                                                    <i class="icon icon-ChartUp"></i>
-                                                </div>
-                                                <h3><a href="javascript:void(0);">Search Engine</a></h3>
-                                                <h5>page rank</h5>
-                                                <p>
-                                                    Sunt explicabo. Nemo enim ipsam voluptatem quia sit voluptas aspernatur.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt30">
-                                        <div class="col-lg-12">
-                                            <h2 class="sectionTitle">What They Says?</h2>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="testimonialSlider owl-carousel">
-                                                <div class="singleTestimonial">
-                                                    <div class="testiImg">
-                                                        <img src="assets/images/author/1.jpg" alt="">
-                                                        <span></span>
-                                                    </div>
-                                                    <div class="testicon">
-                                                        <p>
-                                                            They'll have to make the best of things its an uphill climb. Said Californ'y is the place you ought 
-                                                            to be So they loaded up the truck and moved to Beverly. Hills that is. Swimmin' pools movie stars.
-                                                            Maybe you and me were never meant to be.
-                                                        </p>
-                                                        <div class="tesAuthor"><h5>Edward Johnson,</h5> <h6>themewar.com</h6></div>
-                                                    </div>
-                                                </div>
-                                                <div class="singleTestimonial">
-                                                    <div class="testiImg">
-                                                        <img src="assets/images/author/2.jpg" alt="">
-                                                        <span></span>
-                                                    </div>
-                                                    <div class="testicon">
-                                                        <p>
-                                                            They'll have to make the best of things its an uphill climb. Said Californ'y is the place you ought 
-                                                            to be So they loaded up the truck and moved to Beverly. Hills that is. Swimmin' pools movie stars.
-                                                            Maybe you and me were never meant to be.
-                                                        </p>
-                                                        <div class="tesAuthor"><h5>Mosharof Khondoker,</h5> <h6>themewar.com</h6></div>
-                                                    </div>
-                                                </div>
-                                                <div class="singleTestimonial">
-                                                    <div class="testiImg">
-                                                        <img src="assets/images/author/3.jpg" alt="">
-                                                        <span></span>
-                                                    </div>
-                                                    <div class="testicon">
-                                                        <p>
-                                                            They'll have to make the best of things its an uphill climb. Said Californ'y is the place you ought 
-                                                            to be So they loaded up the truck and moved to Beverly. Hills that is. Swimmin' pools movie stars.
-                                                            Maybe you and me were never meant to be.
-                                                        </p>
-                                                        <div class="tesAuthor"><h5>Sara Ferdoush,</h5> <h6>themewar.com</h6></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt60">
-                                        <div class="col-lg-12">
-                                            <h2 class="sectionTitle">Fair Price</h2>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-4">
-                                            <div class="pricingTable text-center">
-                                                <i class="icon icon-Car"></i>
-                                                <h5>Starter Package</h5>
-                                                <p>
-                                                    Suitable for small business or Organizations.
-                                                </p>
-                                                <h2>$27.00</h2>
-                                                <h6>per project</h6>
-                                                <a href="contact.html" class="btt_link"><i class="icon icon-OpenedLock"></i><span>Let's Start</span></a>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="pricingTable text-center">
-                                                <i class="icon icon-Truck"></i>
-                                                <h5>Business Package</h5>
-                                                <p>
-                                                    Suitable for medium business or Organizations.
-                                                </p>
-                                                <h2>$47.00</h2>
-                                                <h6>per project</h6>
-                                                <a href="contact.html" class="btt_link"><i class="icon icon-OpenedLock"></i><span>Let's Start</span></a>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="pricingTable text-center">
-                                                <i class="icon icon-BigTruck"></i>
-                                                <h5>Pro Package</h5>
-                                                <p>
-                                                    Suitable for any business or Organizations.
-                                                </p>
-                                                <h2>$97.00</h2>
-                                                <h6>per project</h6>
-                                                <a href="contact.html" class="btt_link"><i class="icon icon-OpenedLock"></i><span>Let's Start</span></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt60">
-                                        <div class="col-lg-5">
-                                            <h2 class="sectionTitle">Love To</h2>
-                                            <div class="singleInt">
-                                                <i class="interest-badminton"></i>
-                                                <h3>Badminton</h3>
-                                            </div>
-                                            <div class="singleInt">
-                                                <i class="interest-knight"></i>
-                                                <h3>Chase</h3>
-                                            </div>
-                                            <div class="singleInt">
-                                                <i class="interest-basketball"></i>
-                                                <h3>Basket Ball</h3>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-7">
-                                            <h2 class="sectionTitle">Languages</h2>
-                                            <div class="languageDiv">
-                                                <div class="ldInner profLevel7">
-                                                    <h5>English</h5>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <i>7/10</i>
-                                                </div>
-                                                <div class="ldInner profLevel6">
-                                                    <h5>German</h5>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <i>6/10</i>
-                                                </div>
-                                                <div class="ldInner profLevel4">
-                                                    <h5>Spanish</h5>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <i>4/10</i>
-                                                </div>
-                                                <div class="ldInner profLevel9">
-                                                    <h5>Bangla</h5>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <i>9/10</i>
-                                                </div>
-                                                <div class="ldInner profLevel7">
-                                                    <h5>Hindi</h5>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <span></span><span></span><span></span><span></span><span></span>
-                                                    <i>7/10</i>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt30">
-                                        <div class="col-lg-12">
-                                            <div class="clientSlider owl-carousel">
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/8.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/9.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/10.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/11.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/12.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/13.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/14.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                                <div class="sliderItem">
-                                                    <a href="javascript:void(0);">
-                                                        <img src="assets/images/client/15.png" alt="Client"/>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt60">
-                                        <div class="col-lg-12">
-                                            <h2 class="sectionTitle">Interesting Facts</h2>
-                                        </div>
-                                    </div>
-                                    <div class="row mb30">
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_03 text-center hasCounter" data-count="10">
-                                                <div class="icon_div">
-                                                    <i><span class="counter">10</span>+</i>
-                                                </div>
-                                                <h5>Years Experience</h5>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_03 text-center hasCounter" data-count="198">
-                                                <div class="icon_div">
-                                                    <i><span class="counter">198</span>+</i>
-                                                </div>
-                                                <h5>Projects Done</h5>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="icon_box_03 text-center hasCounter" data-count="2">
-                                                <div class="icon_div">
-                                                    <i><span class="counter">2</span>K+</i>
-                                                </div>
-                                                <h5>Happy Customers</h5>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                            <footer class="footer">
-                                <div class="container-fluid">
-                                    <div class="row">
-                                        <div class="col-lg-12 text-center">
-                                            <div class="copyRight">&copy; 2021 All Rights Reserved By <a href="http://themewar.com" target="_blank">ThemeWar</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </footer>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Bact To Top -->
-        <a href="javascript:void(0);" id="backtotop"><i class="icofont-bubble-up"></i></a>
-        <!-- Bact To Top -->
+  .apps { position: relative; z-index: 1; justify-self: center; display: grid; grid-template-columns: repeat(3, auto); gap: clamp(20px, 2.6vw, 38px) clamp(22px, 3vw, 44px);
+    padding: clamp(24px, 3vw, 40px); border-radius: 40px; background: #ffffff07; border: 1px solid var(--line);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 40px 100px -40px #000; animation: fade 1.2s .3s both; }
+  .apps-title { grid-column: 1 / -1; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: -6px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: appIn .9s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .app .fl { animation: bob 5s ease-in-out infinite; }
+  .app .ic { position: relative; width: clamp(62px, 6.2vw, 92px); aspect-ratio: 1; border-radius: 24%; display: grid; place-items: center;
+    font-size: clamp(28px, 2.9vw, 42px); background: linear-gradient(135deg, var(--a), var(--b));
+    box-shadow: 0 18px 40px -16px var(--b), inset 0 1px 0 #ffffff55; transition: transform .45s cubic-bezier(.2, 1.4, .4, 1), box-shadow .4s; }
+  .app .ic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, #ffffff40, transparent 45%); }
+  .app:hover .ic { transform: translateY(-6px) scale(1.07); box-shadow: 0 26px 50px -14px var(--b), inset 0 1px 0 #ffffff55; }
+  .app:active .ic { transform: scale(.94); }
+  .app span { font-size: 13px; font-weight: 600; color: #d8d8e0; white-space: nowrap; }
+  .app .ic.img { background: #fff; overflow: visible; }
+  .app .ic.img img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+  .app .ic.img::after { background: linear-gradient(160deg, #ffffff22, transparent 40%); }
+  .app.add .ic { background: #ffffff0a; border: 1.5px dashed #ffffff40; box-shadow: none; color: #fff; font-weight: 300; }
+  .app.add .ic::after { display: none; }
+  .badge { position: absolute; top: -6px; right: -6px; z-index: 2; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #ef4444;
+    color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--bg); }
+  @keyframes appIn { from { opacity: 0; transform: translateY(30px) scale(.6); } }
+  @keyframes bob { 50% { transform: translateY(-7px); } }
 
-        <!-- Start Include All JS -->
-        <script src="assets/js/jquery.js"></script>
-        <script src="assets/js/bootstrap.min.js"></script>
-        <script src="assets/js/jquery.appear.js"></script>
-        <script src="assets/js/owl.carousel.min.js"></script>
-        <script src="assets/js/mixer.js"></script>
-        <script src="assets/js/lightslider.min.js"></script>
-        <script src="https://maps.google.com/maps/api/js?key=AIzaSyBJtPMZ_LWZKuHTLq5o08KSncQufIhPU3o"></script>
-        <script src="assets/js/gmaps.js"></script>
-        <script src="assets/js/anime.min.js"></script>
-        <script src="assets/js/folio.js"></script>
-        <script src="assets/js/jquery.mCustomScrollbar.concat.min.js"></script>
-        
-        <script src="assets/js/theme.js"></script>
-        <!-- End Include All JS -->
-    </body>
+  .fab { position: fixed; top: 20px; right: 24px; z-index: 40; display: flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px;
+    font-weight: 700; font-size: 14px; background: #fff; color: #111; box-shadow: 0 12px 30px -10px #000;
+    transform: translateY(-90px); transition: transform .6s cubic-bezier(.2, 1.3, .4, 1); }
+  .fab.show { transform: none; }
+  .fab i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 #22c55e80; animation: ping 2s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 8px #22c55e00; } }
+  @keyframes rise { from { transform: translateY(110%); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+  /* ---------- Work: sticky phones + sections ---------- */
+  .work { display: flex; position: relative; }
+  .texts { width: 46%; padding-left: max(8vw, 150px); padding-right: 3vw; }
+  .stage-col { width: 54%; position: sticky; top: 0; height: 100vh; align-self: flex-start; }
+  .stage { position: relative; width: 100%; height: 100%; }
+  .glow { position: absolute; left: 50%; top: 50%; width: calc(var(--pw) * 4.2); height: calc(var(--pw) * 4.2); transform: translate(-50%, -50%);
+    border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; }
+
+  .phone { position: absolute; top: 50%; width: var(--pw); aspect-ratio: 9 / 19.5; border-radius: calc(var(--pw) * .17);
+    background: #0a0a0c; padding: calc(var(--pw) * .032); will-change: transform;
+    box-shadow: 0 0 0 1.5px #34343c, inset 0 0 0 1.5px #2a2a30, 0 60px 120px -40px #000, 0 30px 60px -30px #000c; }
+  .phone.a { left: calc(50% - var(--pw) * 1.04); margin-top: calc(var(--pw) * -1.14); }
+  .phone.b { left: calc(50% + var(--pw) * .04); margin-top: calc(var(--pw) * -.86); }
+  .phone::before { content: ""; position: absolute; z-index: 30; top: calc(var(--pw) * .062); left: 50%; width: 31%; height: calc(var(--pw) * .088);
+    transform: translateX(-50%); background: #000; border-radius: 99px; }
+  .phone::after { content: ""; position: absolute; right: -3px; top: 26%; width: 3px; height: 12%; border-radius: 0 3px 3px 0; background: #2a2a30; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--pw) * .14); overflow: hidden; background: #000; container-type: inline-size; isolation: isolate; }
+  .scr { position: absolute; inset: 0; will-change: transform; transform-origin: 50% 40%; }
+  .scr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .proj { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 12vh 0; }
+  .proj .num { font-size: 13px; color: var(--muted); letter-spacing: .12em; margin-bottom: 18px; }
+  .proj h2 { font-family: Unbounded, sans-serif; font-size: clamp(40px, 5.4vw, 88px); line-height: 1; letter-spacing: -.04em;
+    background: linear-gradient(100deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+  .proj .tagline { font-size: 18px; font-weight: 600; margin-top: 10px; }
+  .proj p { color: var(--muted); font-size: 17px; line-height: 1.65; margin-top: 18px; max-width: 520px; }
+  .proj .role { font-size: 14px; margin-top: 18px; color: #c9c9d4; }
+  .proj .role b { color: var(--text); }
+  .kind { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); background: #ffffff08; margin-left: 12px; vertical-align: middle; color: #86efac; }
+  .kind.lab { color: #fcd34d; }
+  .meta { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .facts { list-style: none; margin-top: 20px; display: grid; gap: 9px; max-width: 540px; }
+  .facts li { position: relative; padding-left: 22px; color: #cfcfd9; font-size: 15px; line-height: 1.5; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--b)); }
+  .proj .appicon { width: 56px; height: 56px; border-radius: 15px; margin-bottom: 18px; box-shadow: 0 14px 30px -12px var(--b); background: #fff; object-fit: cover; }
+
+  /* ---------- Опыт и навыки ---------- */
+  .exp { padding: 140px 8vw 60px; position: relative; }
+  .sec-kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .sec-title { font-family: Unbounded, sans-serif; font-size: clamp(32px, 4.4vw, 64px); letter-spacing: -.04em; line-height: 1.05; margin-top: 12px; }
+  .sec-title em { font-style: normal; background: linear-gradient(90deg, #818cf8, #e879f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .timeline { margin-top: 56px; display: grid; gap: 18px; }
+  .job { display: grid; grid-template-columns: 240px 1fr; gap: 36px; padding: 34px; border-radius: 26px; background: #ffffff05; border: 1px solid var(--line); }
+  .job .when { color: var(--muted); font-size: 14px; }
+  .job .when b { display: block; color: var(--text); font-family: Unbounded, sans-serif; font-size: 21px; margin-bottom: 8px; letter-spacing: -.02em; }
+  .job h3 { font-size: 20px; } .job h3 span { color: #a5b4fc; font-weight: 600; }
+  .job ul { margin-top: 12px; padding-left: 18px; color: #c3c3ce; line-height: 1.65; font-size: 15px; }
+  .client { margin-top: 18px; padding: 16px 20px; border-radius: 16px; background: #ef444412; border: 1px solid #ef444430; }
+  .client b { display: block; margin-bottom: 4px; } .client small { color: var(--muted); }
+  .client ul { margin-top: 8px; }
+  .skills { margin-top: 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sk { padding: 26px; border-radius: 22px; background: #ffffff05; border: 1px solid var(--line); }
+  .sk h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; font-weight: 700; }
+  .sk div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sk span { font-size: 13px; padding: 6px 12px; border-radius: 99px; background: #ffffff0a; border: 1px solid var(--line); }
+  .lang { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 7px; } .lang em { font-style: normal; color: var(--muted); }
+  .bar2 { height: 4px; border-radius: 9px; background: #ffffff14; margin-bottom: 16px; overflow: hidden; }
+  .bar2 i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6366f1, #a855f7); transition: width 1.4s .3s cubic-bezier(.2, .9, .1, 1); }
+  .in .bar2 i { width: var(--w); }
+  .edu b { display: block; font-size: 16px; margin-bottom: 4px; } .edu span { color: var(--muted); font-size: 14px; border: 0; padding: 0; background: none; }
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s, transform 1s cubic-bezier(.2, .9, .1, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .contact .loc { color: var(--muted); font-size: 14px; margin-top: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chips span { font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #ffffff06; }
+  .links { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .links a { padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid var(--line); transition: transform .2s, background .2s; }
+  .links a:first-child { background: linear-gradient(100deg, var(--a), var(--b)); border-color: transparent; color: #fff; }
+  .links a:hover { transform: translateY(-2px); }
+
+  .rv { opacity: .12; transform: translateY(26px); filter: blur(4px); transition: opacity .8s, transform .9s cubic-bezier(.2, .9, .1, 1), filter .8s; }
+  .proj.active .rv { opacity: 1; transform: none; filter: none; }
+  .proj.active .rv:nth-child(2) { transition-delay: .05s; } .proj.active .rv:nth-child(3) { transition-delay: .1s; }
+  .proj.active .rv:nth-child(4) { transition-delay: .15s; } .proj.active .rv:nth-child(5) { transition-delay: .2s; }
+  .proj.active .rv:nth-child(6) { transition-delay: .25s; } .proj.active .rv:nth-child(7) { transition-delay: .3s; }
+  .proj.active .rv:nth-child(8) { transition-delay: .35s; } .proj.active .rv:nth-child(9) { transition-delay: .4s; } .proj.active .rv:nth-child(10) { transition-delay: .45s; }
+
+  .nav { position: fixed; left: 40px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 14px;
+    opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .nav.show { opacity: 1; pointer-events: auto; }
+  .nav a { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); transition: color .3s; }
+  .nav a i { width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: width .4s cubic-bezier(.2, .9, .1, 1); }
+  .nav a.on { color: var(--text); }
+  .nav a.on i { width: 36px; }
+
+  /* ---------- Contact ---------- */
+  .contact { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 24px; }
+  .contact h2 { font-family: Unbounded, sans-serif; font-size: clamp(36px, 6vw, 96px); letter-spacing: -.04em; line-height: 1; }
+  .contact p { color: var(--muted); font-size: 18px; margin: 20px 0 36px; }
+  .contact .mail { font-size: clamp(20px, 2.4vw, 32px); font-weight: 700; border-bottom: 2px solid #818cf8; padding-bottom: 4px; }
+  .socials { display: flex; gap: 12px; margin-top: 36px; }
+  .socials a { padding: 10px 18px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 28px; border-top: 1px solid var(--line); }
+
+  /* ---------- Mock app UI (внутри телефона, единицы cqw) ---------- */
+  .ui { position: absolute; inset: 0; background: #fff; color: #111; font-size: 4.2cqw; display: flex; flex-direction: column; font-family: Manrope, sans-serif; }
+  .ui.dark { background: #0f0f15; color: #fff; }
+  .sb { display: flex; justify-content: space-between; align-items: center; padding: 5cqw 8cqw 0; height: 14cqw; font-weight: 700; font-size: 3.8cqw; flex: none; }
+  .sb em { font-style: normal; letter-spacing: .05em; font-size: 3.2cqw; }
+  .hdr { display: flex; align-items: center; gap: 3cqw; padding: 3cqw 6cqw 4cqw; border-bottom: 1px solid #0000000f; }
+  .av { width: 10cqw; height: 10cqw; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--b)); display: grid; place-items: center; color: #fff; font-weight: 800; }
+  .hdr b { display: block; font-size: 4.4cqw; } .hdr small { color: #22c55e; font-size: 3.2cqw; }
+  .msgs { flex: 1; padding: 5cqw; display: flex; flex-direction: column; justify-content: flex-end; gap: 2.6cqw; }
+  .m { max-width: 76%; padding: 2.8cqw 4cqw; border-radius: 5cqw; font-size: 3.6cqw; line-height: 1.35;
+    opacity: 0; transform: translateY(4cqw) scale(.94); transition: opacity .5s, transform .6s cubic-bezier(.2, 1.3, .4, 1); }
+  .m.l { background: #f0f0f5; align-self: flex-start; border-bottom-left-radius: 1.2cqw; transform-origin: left bottom; }
+  .m.r { background: linear-gradient(135deg, var(--a), var(--b)); color: #fff; align-self: flex-end; border-bottom-right-radius: 1.2cqw; transform-origin: right bottom; }
+  .inp { margin: 2cqw 5cqw 9cqw; padding: 3cqw 3cqw 3cqw 5cqw; border-radius: 99px; background: #f0f0f5; display: flex; justify-content: space-between; align-items: center; color: #999; font-size: 3.6cqw; }
+  .inp i { width: 8cqw; height: 8cqw; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--b)); }
+  .h1 { font-size: 8cqw; font-weight: 800; padding: 2cqw 6cqw 1cqw; letter-spacing: -.03em; }
+  .search { margin: 2cqw 6cqw 2cqw; padding: 3cqw 4cqw; border-radius: 3cqw; background: #f0f0f5; color: #999; font-size: 3.5cqw; }
+  .dark .search { background: #ffffff12; }
+  .row { display: flex; align-items: center; gap: 3.5cqw; padding: 2.8cqw 6cqw; opacity: 0; transform: translateX(8cqw); transition: opacity .5s, transform .7s cubic-bezier(.2, .9, .1, 1); }
+  .row .ic { width: 11cqw; height: 11cqw; border-radius: 3.4cqw; flex: none; display: grid; place-items: center; font-size: 5.2cqw; background: color-mix(in srgb, var(--a) 16%, transparent); }
+  .row b { display: block; font-size: 3.9cqw; } .row small { font-size: 3.2cqw; opacity: .55; }
+  .row .r { margin-left: auto; font-weight: 700; font-size: 3.3cqw; opacity: .7; }
+  .big { padding: 3cqw 6cqw 0; } .big small { opacity: .55; font-size: 3.5cqw; }
+  .big b { display: block; font-size: 11.5cqw; letter-spacing: -.04em; font-weight: 800; line-height: 1.1; }
+  .delta { display: inline-block; margin-top: 1.5cqw; font-size: 3.2cqw; font-weight: 700; padding: 1cqw 2.6cqw; border-radius: 99px; background: color-mix(in srgb, var(--a) 16%, transparent); color: var(--a); }
+  .chart { display: flex; align-items: flex-end; gap: 2.4cqw; height: 42cqw; margin: 6cqw 6cqw 2cqw; }
+  .chart i { flex: 1; border-radius: 2.4cqw 2.4cqw 1cqw 1cqw; background: linear-gradient(var(--a), var(--b)); transform: scaleY(.08); transform-origin: bottom;
+    transition: transform .9s cubic-bezier(.2, .9, .1, 1); }
+  .chart i.dim { opacity: .28; }
+  .days { display: flex; justify-content: space-between; margin: 0 6cqw; font-size: 2.9cqw; opacity: .45; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; margin: 5cqw 6cqw; }
+  .tile { border-radius: 4cqw; padding: 4cqw; background: #f4f4f8; } .tile small { opacity: .55; font-size: 3.1cqw; } .tile b { display: block; font-size: 5.6cqw; margin-top: .5cqw; }
+  .art { margin: 4cqw 9cqw 6cqw; aspect-ratio: 1; border-radius: 6cqw; background: linear-gradient(135deg, var(--a), var(--b)); display: grid; place-items: center; font-size: 22cqw;
+    box-shadow: 0 10cqw 18cqw -8cqw var(--b); transform: scale(.9); transition: transform 1s cubic-bezier(.2, 1.2, .4, 1); }
+  .track { padding: 0 9cqw; } .track b { font-size: 6cqw; display: block; } .track small { opacity: .55; }
+  .bar { margin: 5cqw 9cqw 2cqw; height: 1.2cqw; border-radius: 9px; background: #ffffff22; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 9px; transition: width 2s cubic-bezier(.2, .9, .1, 1); }
+  .times { display: flex; justify-content: space-between; margin: 0 9cqw; font-size: 2.9cqw; opacity: .5; }
+  .ctrl { display: flex; justify-content: space-around; align-items: center; margin: 5cqw 10cqw; font-size: 6.5cqw; }
+  .ctrl .play { width: 17cqw; height: 17cqw; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-size: 6cqw; }
+  .map { flex: 1; position: relative; background-color: #e6efe8;
+    background-image: linear-gradient(#0000000c 1px, transparent 1px), linear-gradient(90deg, #0000000c 1px, transparent 1px); background-size: 9cqw 9cqw; }
+  .map .road { position: absolute; background: #fff; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map path { stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset 2s cubic-bezier(.4, 0, .2, 1); }
+  .pin { position: absolute; width: 5cqw; height: 5cqw; border-radius: 50%; border: 1.2cqw solid #fff; box-shadow: 0 1cqw 3cqw #0003; }
+  .sheet { background: #fff; border-radius: 6cqw 6cqw 0 0; padding: 4cqw 6cqw 9cqw; margin-top: -6cqw; position: relative; box-shadow: 0 -2cqw 8cqw #0000001a; }
+  .sheet::before { content: ""; display: block; width: 10cqw; height: 1.2cqw; border-radius: 9px; background: #ddd; margin: 0 auto 4cqw; }
+  .sheet b { font-size: 5cqw; display: block; } .sheet small { opacity: .55; font-size: 3.4cqw; }
+  .btn { margin-top: 4cqw; padding: 3.6cqw; border-radius: 4cqw; text-align: center; color: #fff; font-weight: 700; font-size: 3.8cqw; background: linear-gradient(135deg, var(--a), var(--b)); }
+  .wx { background: linear-gradient(180deg, var(--a), var(--b)); color: #fff; }
+  .wx .city { text-align: center; font-size: 5cqw; font-weight: 700; margin-top: 4cqw; }
+  .temp { font-size: 30cqw; font-weight: 300; text-align: center; letter-spacing: -.06em; line-height: 1; margin-top: 2cqw; }
+  .cond { text-align: center; font-size: 4cqw; opacity: .85; }
+  .wxicon { text-align: center; font-size: 16cqw; margin-top: 3cqw; transform: translateY(4cqw); opacity: 0; transition: all 1s cubic-bezier(.2, 1.2, .4, 1); }
+  .hourly { display: flex; justify-content: space-between; margin: 6cqw 6cqw 0; padding: 4cqw; border-radius: 5cqw; background: #ffffff26; backdrop-filter: blur(8px); font-size: 3.2cqw; text-align: center; }
+  .hourly div { display: flex; flex-direction: column; gap: 1.5cqw; }
+
+  .navui .turn { margin: 2cqw 4cqw 0; padding: 4cqw 5cqw; border-radius: 5cqw; background: linear-gradient(135deg, var(--a), var(--b)); display: flex; gap: 4cqw; align-items: center; }
+  .turn .arr { font-size: 11cqw; line-height: 1; font-weight: 800; }
+  .turn b { font-size: 6.6cqw; display: block; } .turn small { opacity: .85; font-size: 3.4cqw; }
+  .nmap { flex: 1; position: relative; margin-top: 3cqw; background-color: #171a21;
+    background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px); background-size: 10cqw 10cqw; }
+  .nmap .rd { position: absolute; background: #262b35; }
+  .nmap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nmap path { stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset 2s cubic-bezier(.4, 0, .2, 1); }
+  .me { position: absolute; left: 50%; bottom: 10%; width: 7cqw; height: 7cqw; margin-left: -3.5cqw; border-radius: 50%; background: #fff;
+    border: 1.6cqw solid var(--a); box-shadow: 0 0 0 4cqw color-mix(in srgb, var(--a) 28%, transparent); }
+  .eta { display: flex; justify-content: space-between; align-items: center; padding: 5cqw 6cqw 9cqw; background: #0f1116; }
+  .eta b { display: block; font-size: 5.4cqw; } .eta small { opacity: .5; font-size: 3cqw; }
+  .spd { width: 15cqw; height: 15cqw; border-radius: 50%; border: 1.2cqw solid #ffffff30; display: grid; place-content: center; font-weight: 800; font-size: 5cqw; line-height: 1; text-align: center; }
+  .spd small { display: block; font-size: 2.4cqw; font-weight: 500; }
+  .on .nmap path { stroke-dashoffset: 0; }
+  /* оживление активного экрана */
+  .on .m, .on .row { opacity: 1; transform: none; }
+  .on .m:nth-child(2), .on .row:nth-child(2) { transition-delay: .12s; }
+  .on .m:nth-child(3), .on .row:nth-child(3) { transition-delay: .24s; }
+  .on .m:nth-child(4), .on .row:nth-child(4) { transition-delay: .36s; }
+  .on .row:nth-child(5) { transition-delay: .48s; }
+  .on .row:nth-child(6) { transition-delay: .6s; }
+  .on .chart i { transform: none; }
+  .on .chart i:nth-child(2) { transition-delay: .06s; } .on .chart i:nth-child(3) { transition-delay: .12s; } .on .chart i:nth-child(4) { transition-delay: .18s; }
+  .on .chart i:nth-child(5) { transition-delay: .24s; } .on .chart i:nth-child(6) { transition-delay: .3s; } .on .chart i:nth-child(7) { transition-delay: .36s; }
+  .on .art { transform: none; }
+  .on .bar i { width: 38%; }
+  .on .map path { stroke-dashoffset: 0; }
+  .on .wxicon { transform: none; opacity: 1; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 900px) {
+    :root { --pw: min(31vw, 20vh); }
+    .work { flex-direction: column; }
+    .stage-col { order: -1; width: 100%; height: 50vh; z-index: 5; background: linear-gradient(var(--bg) 82%, transparent); }
+    .texts { width: 100%; padding: 0 20px; }
+    .proj { min-height: 70vh; padding: 3vh 0 8vh; justify-content: flex-start; }
+    .proj .appicon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 12px; }
+    .proj p { font-size: 15px; margin-top: 12px; }
+    .proj .tagline { font-size: 16px; }
+    .facts li { font-size: 14px; }
+    .exp { padding: 90px 20px 40px; }
+    .job { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
+    .skills { grid-template-columns: 1fr; margin-top: 48px; }
+    .kind { margin: 10px 0 0; }
+    .chips, .links { margin-top: 18px; }
+    .nav { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 96px 20px 64px; gap: 48px; min-height: auto; }
+    .apps { justify-self: stretch; justify-content: space-around; border-radius: 30px; }
+    .scroll { display: none; }
+    .fab { top: 14px; right: 14px; padding: 9px 16px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<a class="fab" id="fab" href="#contact"><i></i>Связаться</a>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <div class="status"><i></i>Открыт к предложениям · Душанбе, Таджикистан</div>
+    <h1><span class="ln"><span>Илхомджон Рахимов</span></span><span class="ln"><span>Senior Android Developer</span></span></h1>
+    <p>6+ лет делаю и поддерживаю продакшн-приложения на Kotlin, Java и Jetpack Compose: банкинг, телеком и агентские проекты. Также пишу под iOS на Swift и SwiftUI.</p>
+    <div class="hero-cta">
+      <a class="cta primary" href="#contact">Связаться</a>
+      <a class="cta" href="#work">Смотреть проекты ↓</a>
+    </div>
+  </div>
+  <div class="apps" id="apps"></div>
+  <div class="scroll"><i></i>Листайте, чтобы посмотреть проекты</div>
+</section>
+
+<nav class="nav" id="nav"></nav>
+
+<section class="work" id="work">
+  <div class="texts" id="texts"></div>
+  <div class="stage-col">
+    <div class="stage">
+      <div class="glow" id="glow"></div>
+      <div class="phone a" id="phoneA"><div class="screen" id="screenA"></div></div>
+      <div class="phone b" id="phoneB"><div class="screen" id="screenB"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <div class="sec-kicker reveal">Опыт</div>
+  <h2 class="sec-title reveal">6+ лет <em>в продакшене</em></h2>
+  <div class="timeline" id="timeline"></div>
+  <div class="skills" id="skills"></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="reveal">Давайте работать<br>вместе</h2>
+  <p class="reveal">Открыт к новым проектам и предложениям. Отвечу в течение дня.</p>
+  <a class="mail reveal" href="mailto:ilhom4ikdev@gmail.com">ilhom4ikdev@gmail.com</a>
+  <div class="socials reveal">
+    <a href="https://www.linkedin.com/in/ilhomjon-rahimov-906815187/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://t.me/jolumba" target="_blank" rel="noopener">Telegram</a>
+    <a href="mailto:ilhom4ikdev@gmail.com">Email</a>
+  </div>
+  <div class="loc reveal">Душанбе, Таджикистан · Таджикский, русский, английский (B2)</div>
+</section>
+<footer>© <span id="year"></span> Илхомджон Рахимов</footer>
+
+<script>
+/* ==================================================================
+   ДАННЫЕ ПРОЕКТОВ — редактируйте здесь.
+   screens: два экрана на проект (левый и правый телефон).
+   Чтобы показать реальный скриншот, укажите { img: "img/burble-1.png" }
+   (картинка 9:19.5, например 1080×2340). Иначе рисуется макет интерфейса.
+   ================================================================== */
+const PROJECTS = [
+  {
+    name: "BurbleMe", icon: "img/icons/burbleme.png", badge: 3, kind: "prod",
+    tagline: "Приложение для парашютистов и дропзон", company: "BurbleSoftware", period: "Дек 2023 — сейчас",
+    a: "#22d3ee", b: "#0e7490",
+    desc: "Продакшн-приложение для скайдайверов: дропзона, погода и ветер, расписание взлётов, логбук прыжков, баланс и билеты, новости команд и лиг.",
+    facts: ["Фичи на Kotlin и Jetpack Compose, переиспользуемые UI-паттерны", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи MX Merchant", "Разбор продакшн-проблем и код-ревью"],
+    stack: ["Kotlin", "Jetpack Compose", "Room", "Hilt", "Retrofit", "Moshi", "WorkManager", "Firebase"],
+    links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=com.burble"]],
+    screens: [{ img: "img/burbleme-1.webp" }, { img: "img/burbleme-2.webp" }],
+  },
+  {
+    name: "Мой Tcell", icon: "img/icons/mytcell.png", kind: "prod",
+    tagline: "Приложение оператора связи", company: "Tcell", period: "Сен 2022 — Дек 2023",
+    a: "#c026d3", b: "#7c3aed",
+    desc: "Официальное приложение Tcell: баланс и детали тарифа, остатки интернета, минут и SMS, история пополнений и расходов, мини-приложения.",
+    facts: ["Клиентские фичи и логика приложения на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Работа с backend-командой над фичами и релизами"],
+    stack: ["Kotlin", "Java", "Android SDK", "REST API"],
+    links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.tcell.odp"]],
+    screens: [{ img: "img/mytcell-1.webp" }, { img: "img/mytcell-2.webp" }],
+  },
+  {
+    name: "ICB Mobile", icon: "img/icons/icb.png", kind: "prod",
+    tagline: "Мобильный банк", company: "Vacuum Agency · клиент ICB Bank", period: "2025 — сейчас",
+    a: "#ef4444", b: "#9f1239",
+    desc: "Банковское приложение: электронный счёт и карты, денежные переводы и обмен валют, кредиты и депозиты, оплата по QR.",
+    facts: ["OTP-аутентификация и вход по биометрии / Face ID", "Дополнительные механизмы безопасности для защищённых сценариев", "Интеграция backend API", "Сопровождение, поиск и исправление проблем"],
+    stack: ["Kotlin", "OTP", "Biometric / Face ID", "REST API"],
+    links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.fmfb.mobile"]],
+    screens: [{ img: "img/icb-1.webp" }, { img: "img/icb-2.webp" }],
+  },
+  {
+    name: "Avrang", icon: "img/icons/avrang.png", kind: "prod",
+    tagline: "Интернет-магазин электроники", company: "Livo", period: "2020 — 2021",
+    a: "#f43f5e", b: "#7f1d1d",
+    desc: "Мобильный интернет-магазин: поиск и каталог товаров, акции и клубная карта, карточка товара с выбором характеристик, покупка в 1 клик, избранное и корзина.",
+    links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.colibri.avrang"]],
+    screens: [{ img: "img/avrang-1.webp" }, { img: "img/avrang-2.webp" }],
+  },
+  {
+    name: "Pin to be in", icon: "img/icons/pintobe.png", kind: "prod",
+    tagline: "Фотогеничные места на карте", company: "Davydov Consulting", period: "2021 — 2022",
+    a: "#facc15", b: "#475569",
+    desc: "Каталог красивых мест для фотосессий: карта с пинами, подборки фото для каждой точки, избранные места, фильтры и ночной режим карты.",
+    links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=com.davydovconsulting.pintobein"]],
+    screens: [{ img: "img/pintobe-1.webp" }, { img: "img/pintobe-2.webp" }],
+  },
+  {
+    name: "Revv", icon: "img/icons/revv.svg", kind: "lab",
+    tagline: "Запись поездок и Crew Drive",
+    a: "#8b5cf6", b: "#3b82f6",
+    desc: "Личный проект: работа с GPS и навигацией. Запись поездок со скоростью, расстоянием и маршрутом, общая карта для поездки компанией, SOS и Android Auto.",
+    facts: ["Запись поездки в фоне через foreground service: скорость, расстояние, время", "Фильтрация GPS-скачков, чтобы максимальная скорость была честной", "Crew Drive: общая карта конвоя, SOS и метки полиции в реальном времени", "Android Auto: запись и карта команды на экране автомобиля"],
+    stack: ["Kotlin", "Jetpack Compose", "Hilt", "Room", "Firebase", "Google Maps Compose", "Fused Location", "Android Auto"],
+    screens: [{ img: "img/revv-1.webp" }, { img: "img/revv-2.webp" }],
+  },
+  {
+    name: "Jolumba Music", icon: "img/icons/jolumba.svg", kind: "lab",
+    tagline: "Эксперимент с аудио и видео",
+    a: "#ef4444", b: "#450a0a",
+    desc: "Личный экспериментальный проект: музыкальный плеер с подборками и плейлистами, полноэкранным плеером, очередью «Далее», просмотром видео и загрузкой треков.",
+    facts: ["Воспроизведение аудио и видео", "Плейлисты, очередь воспроизведения и медиатека"],
+    screens: [{ img: "img/jolumba-1.webp" }, { img: "img/jolumba-2.webp" }],
+  },
+  {
+    name: "JWallet", icon: "img/icons/jwallet.svg", kind: "lab",
+    tagline: "Свой взгляд на мобильный кошелёк",
+    a: "#3b5bfd", b: "#a21caf",
+    desc: "Личный экспериментальный проект: собственное видение мобильного кошелька — экран входа с быстрыми действиями, карусель счетов, сканирование QR, переводы и история платежей.",
+    facts: ["Собственный дизайн и UX", "Размытый фон, стеклянные элементы и карусель счетов"],
+    screens: [{ img: "img/jwallet-1.webp" }, { img: "img/jwallet-2.webp" }],
+  },
+];
+
+const EXPERIENCE = [
+  { company: "Vacuum Agency", role: "Senior Android Developer", period: "2025 — сейчас",
+    points: ["Разработка, поддержка и сопровождение мобильных проектов клиентов агентства", "Поддержка существующих Android-проектов: багфиксы и продакшн-инциденты", "Новые фичи и улучшения по требованиям клиентов и продукта", "Интеграция REST API, систем аутентификации, сторонних SDK и сервисов", "Повышение стабильности, сопровождение релизов, анализ требований с клиентами"],
+    client: { title: "Клиентский проект — ICB Bank", sub: "Банковское приложение · аутентификация и безопасность",
+      points: ["OTP-аутентификация и вход по биометрии / Face ID", "Дополнительные механизмы безопасности и backend API для защищённых сценариев", "Поддержка, поиск и исправление проблем"] } },
+  { company: "BurbleSoftware", role: "Senior Android Developer · BurbleMe", period: "Дек 2023 — сейчас",
+    points: ["Разработка и поддержка BurbleMe — продакшн-приложения для парашютистов", "Android-фичи на Kotlin и Jetpack Compose, современная архитектура", "Room, Hilt, Retrofit, Moshi, WorkManager и Firebase", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи (MX Merchant)", "Разбор продакшн-проблем, стабильность, код-ревью"] },
+  { company: "Tcell", role: "Android Developer · приложение оператора", period: "Сен 2022 — Дек 2023",
+    points: ["Разработка и поддержка приложения телеком-оператора", "Клиентские фичи и логика на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Совместная работа с backend-командой над фичами и релизами"] },
+  { company: "Davydov Consulting", role: "Android Developer · удалённо, Лондон", period: "Дек 2021 — Ноя 2022",
+    points: ["Android-разработка для британской компании в удалённом формате", "Приложение Pin to be in: карта фотогеничных мест с пинами, подборки фото и избранное"] },
+  { company: "Livo", role: "Android Developer", period: "Янв 2020 — Ноя 2021",
+    points: ["Android-разработка в команде, Душанбе", "Интернет-магазин Avrang: каталог и поиск, карточка товара, избранное и корзина"] },
+];
+const SKILLS = [
+  ["Основное", ["Kotlin", "Java", "Jetpack Compose", "Android SDK", "Android Jetpack", "Material Design"]],
+  ["Архитектура", ["MVVM", "Clean Architecture", "Repository", "SOLID", "Coroutines", "Flow"]],
+  ["Библиотеки", ["Room", "Retrofit", "Moshi", "Hilt / Dagger", "WorkManager", "Firebase"]],
+  ["API и безопасность", ["REST", "JSON", "OAuth", "OTP", "Biometric / Face ID", "Payments"]],
+  ["Инструменты", ["Git", "GitHub", "Gradle", "Android Studio"]],
+  ["iOS", ["Swift", "SwiftUI", "UIKit"]],
+];
+const LANGS = [["Таджикский", "родной", 100], ["Русский", "свободно", 88], ["Английский", "B2", 65]];
+
+/* ================== Шаблоны макетов экранов ================== */
+const SB = () => `<div class="sb"><span>9:41</span><em>5G ▮▮</em></div>`;
+const TPL = {
+  chat: s => `<div class="ui">${SB()}<div class="hdr"><div class="av">${s.with[0]}</div><div><b>${s.with}</b><small>в сети</small></div></div>
+    <div class="msgs">${s.msgs.map(([side, t]) => `<div class="m ${side}">${t}</div>`).join("")}</div>
+    <div class="inp"><span>Сообщение</span><i></i></div></div>`,
+  list: s => `<div class="ui ${s.dark ? "dark" : ""}">${SB()}<div class="h1">${s.title}</div>
+    ${s.search ? `<div class="search">🔍 ${s.search}</div>` : ""}
+    <div>${s.items.map(([ic, b, sm, r]) => `<div class="row"><div class="ic">${ic}</div><div><b>${b}</b><small>${sm}</small></div>${r ? `<span class="r">${r}</span>` : ""}</div>`).join("")}</div></div>`,
+  stats: s => `<div class="ui">${SB()}<div class="big"><small>${s.label}</small><b>${s.value}</b><span class="delta">${s.delta}</span></div>
+    <div class="chart">${s.bars.map((h, i) => `<i class="${i === s.bars.length - 1 ? "" : "dim"}" style="height:${h}%"></i>`).join("")}</div>
+    <div class="days"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+    <div class="tiles">${s.tiles.map(([l, v]) => `<div class="tile"><small>${l}</small><b>${v}</b></div>`).join("")}</div></div>`,
+  player: s => `<div class="ui dark">${SB()}<div class="art">${s.emoji}</div><div class="track"><b>${s.track}</b><small>${s.artist}</small></div>
+    <div class="bar"><i></i></div><div class="times"><span>1:24</span><span>3:42</span></div>
+    <div class="ctrl"><span>⏮</span><span class="play">▶</span><span>⏭</span></div></div>`,
+  map: s => `<div class="ui">${SB()}<div class="map">
+    <div class="road" style="left:0;right:0;top:38%;height:3cqw"></div><div class="road" style="top:0;bottom:0;left:62%;width:3cqw"></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 88 C 30 66, 16 52, 40 46 S 64 30, 70 20 S 84 10, 86 8" stroke="var(--a)" stroke-width="4" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <div class="pin" style="left:15%;top:85%;background:var(--b)"></div><div class="pin" style="left:83%;top:5%;background:var(--a)"></div></div>
+    <div class="sheet"><b>${s.title}</b><small>${s.sub}</small><div class="btn">${s.cta}</div></div></div>`,
+  nav: s => `<div class="ui dark navui">${SB()}<div class="turn"><div class="arr">↱</div><div><b>${s.dist}</b><small>${s.street}</small></div></div>
+    <div class="nmap"><div class="rd" style="left:46%;width:8%;top:0;bottom:0"></div><div class="rd" style="left:0;right:0;top:34%;height:7%"></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="300" d="M50 100 L50 37 L100 37" stroke="var(--a)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    <div class="me"></div></div>
+    <div class="eta"><div><b>${s.eta}</b><small>прибытие</small></div><div><b>${s.left}</b><small>осталось</small></div><div class="spd">${s.speed}<small>км/ч</small></div></div></div>`,
+  weather: s => `<div class="ui wx">${SB()}<div class="city">${s.city}</div><div class="wxicon">${s.icon}</div><div class="temp">${s.temp}</div><div class="cond">${s.cond}</div>
+    <div class="hourly">${[["Сейчас", "☀️", "21°"], ["15:00", "☀️", "22°"], ["16:00", "⛅", "21°"], ["17:00", "⛅", "19°"], ["18:00", "🌙", "17°"]].map(([t, i, d]) => `<div><span>${t}</span><span>${i}</span><b>${d}</b></div>`).join("")}</div></div>`,
+};
+const renderScreen = s => s.img ? `<img src="${s.img}" alt="">` : TPL[s.type](s);
+
+/* ================== Сборка страницы ================== */
+const N = PROJECTS.length;
+const pad = n => String(n).padStart(2, "0");
+document.getElementById("texts").innerHTML = PROJECTS.map((p, i) => `
+  <article class="proj" style="--a:${p.a};--b:${p.b}">
+    <img class="appicon rv" src="${p.icon}" alt="" loading="lazy">
+    <div class="num rv">${pad(i + 1)} / ${pad(N)}<span class="kind ${p.kind === "lab" ? "lab" : ""}">${p.kind === "lab" ? "◆ Личный эксперимент" : "● В продакшене"}</span></div>
+    <h2 class="rv">${p.name}</h2>
+    <div class="tagline rv">${p.tagline}</div>
+    ${p.company ? `<div class="meta rv">${p.company} · ${p.period}</div>` : ""}
+    <p class="rv">${p.desc}</p>
+    ${p.facts ? `<ul class="facts rv">${p.facts.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
+    ${p.stack ? `<div class="chips rv">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>` : ""}
+    ${p.links ? `<div class="links rv">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>` : ""}
+  </article>`).join("");
+
+const mk = (el, idx) => { el.innerHTML = PROJECTS.map(p => `<div class="scr" style="--a:${p.a};--b:${p.b}">${renderScreen(p.screens[idx])}</div>`).join(""); return [...el.children]; };
+const scrA = mk(document.getElementById("screenA"), 0), scrB = mk(document.getElementById("screenB"), 1);
+const secs = [...document.querySelectorAll(".proj")];
+const nav = document.getElementById("nav");
+nav.innerHTML = PROJECTS.map((p, i) => `<a href="#" data-i="${i}"><i></i>${p.name}</a>`).join("");
+const navLinks = [...nav.children];
+nav.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return; e.preventDefault();
+  secs[a.dataset.i].scrollIntoView({ behavior: "smooth", block: "center" });
+});
+// Сетка приложений на первом экране
+const apps = document.getElementById("apps");
+apps.innerHTML = `<div class="apps-title">Мои приложения</div>` + PROJECTS.map((p, i) => `
+  <a class="app" href="#" data-i="${i}" style="--a:${p.a};--b:${p.b};animation-delay:${.45 + i * .08}s">
+    <div class="fl" style="animation-delay:${-i * .8}s"><div class="ic img"><img src="${p.icon}" alt="">${p.badge ? `<b class="badge">${p.badge}</b>` : ""}</div></div>
+    <span>${p.name}</span></a>`).join("") + `
+  <a class="app add" href="#contact" style="animation-delay:${.45 + N * .08}s"><div class="fl" style="animation-delay:-4s"><div class="ic">＋</div></div><span>Ваш проект</span></a>`;
+apps.addEventListener("click", e => {
+  const a = e.target.closest(".app[data-i]"); if (!a) return; e.preventDefault();
+  secs[a.dataset.i].scrollIntoView({ behavior: "smooth", block: "center" });
+});
+document.getElementById("timeline").innerHTML = EXPERIENCE.map(j => `
+  <div class="job reveal">
+    <div class="when"><b>${j.company}</b>${j.period}</div>
+    <div><h3><span>${j.role}</span></h3><ul>${j.points.map(x => `<li>${x}</li>`).join("")}</ul>
+    ${j.client ? `<div class="client"><b>${j.client.title}</b><small>${j.client.sub}</small><ul>${j.client.points.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>
+  </div>`).join("");
+document.getElementById("skills").innerHTML = SKILLS.map(([t, xs]) => `<div class="sk reveal"><h4>${t}</h4><div>${xs.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("") +
+  `<div class="sk reveal"><h4>Языки</h4>${LANGS.map(([l, lv, w]) => `<div class="lang"><span>${l}</span><em>${lv}</em></div><div class="bar2"><i style="--w:${w}%"></i></div>`).join("")}</div>
+   <div class="sk reveal edu"><h4>Образование</h4><b>Технологический университет Таджикистана</b><span>Высшее образование · Душанбе</span></div>
+   <div class="sk reveal"><h4>Сильные стороны</h4><div>${["Kotlin и Compose", "Банкинг и телеком", "Аутентификация и безопасность", "Продакшн-поддержка", "Android + iOS"].map(x => `<span>${x}</span>`).join("")}</div></div>`;
+const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
+const fab = document.getElementById("fab"), hero = document.getElementById("top"), contact = document.getElementById("contact");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ================== Анимация по скроллу ================== */
+const phoneA = document.getElementById("phoneA"), phoneB = document.getElementById("phoneB");
+const glow = document.getElementById("glow"), work = document.getElementById("work");
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (h1, h2, t) => { const a = rgb(h1), b = rgb(h2); return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`; };
+
+// Экран k относительно текущей позиции q: следующий въезжает поверх, текущий уходит вглубь
+function place(list, q, dir) {
+  list.forEach((s, k) => {
+    const d = k - q;
+    s.classList.toggle("on", d > -.98 && d < .98);
+    if (d > 1.001 || d < -1.001) { s.style.visibility = "hidden"; return; }
+    s.style.visibility = "visible";
+    s.style.zIndex = k;
+    if (d >= 0) {
+      s.style.transform = `translate3d(0, ${dir * d * 102}%, 0)`;
+      s.style.filter = "none";
+    } else {
+      s.style.transform = `scale(${1 + d * .14}) translate3d(0, ${-dir * d * -6}%, 0)`;
+      s.style.filter = `brightness(${1 + d * .65}) blur(${-d * 3}px)`;
+    }
+  });
+}
+
+let qa = 0, qb = 0, active = -1;
+function tick() {
+  const mobile = innerWidth <= 900;
+  const anchor = innerHeight * (mobile ? .64 : .5);
+  let p = 0;
+  secs.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top <= anchor) p = k + Math.min(1, (anchor - r.top) / r.height); });
+  const x = clamp(p - .5, 0, N - 1), base = Math.floor(x), f = x - base;
+  const ta = Math.min(N - 1, base + smooth(.3, .7, f));
+  const tb = Math.min(N - 1, base + smooth(.4, .8, f));
+  qa += (ta - qa) * .14; qb += (tb - qb) * .14;
+  place(scrA, qa, 1);
+  place(scrB, qb, -1);
+
+  // Покачивание телефонов во время смены + появление при входе в секцию
+  const wa = Math.sin((qa % 1) * Math.PI), wb = Math.sin((qb % 1) * Math.PI);
+  const e = clamp(1 - work.getBoundingClientRect().top / innerHeight, 0, 1), ie = 1 - e;
+  phoneA.style.transform = `perspective(1600px) translate3d(${-ie * 60}px, ${ie * 140 - wa * 14}px, 0) rotateZ(${-4 - ie * 12}deg) rotateY(${14 - wa * 22}deg) scale(${.82 + .18 * e})`;
+  phoneB.style.transform = `perspective(1600px) translate3d(${ie * 60}px, ${ie * 220 + wb * 14}px, 0) rotateZ(${4 + ie * 12}deg) rotateY(${-14 + wb * 22}deg) scale(${.82 + .18 * e})`;
+  phoneA.style.opacity = phoneB.style.opacity = .2 + .8 * e;
+
+  // Цвет свечения плавно перетекает между проектами
+  const gi = Math.floor(qa), gt = qa - gi, P0 = PROJECTS[gi], P1 = PROJECTS[Math.min(N - 1, gi + 1)];
+  glow.style.background = `radial-gradient(circle at 35% 40%, ${mix(P0.a, P1.a, gt)}, transparent 60%), radial-gradient(circle at 65% 60%, ${mix(P0.b, P1.b, gt)}, transparent 60%)`;
+
+  const act = Math.round(x);
+  if (act !== active) {
+    active = act;
+    secs.forEach((s, k) => s.classList.toggle("active", k === act));
+    navLinks.forEach((a, k) => a.classList.toggle("on", k === act));
+  }
+  const wr = work.getBoundingClientRect();
+  nav.classList.toggle("show", wr.top < innerHeight * .5 && wr.bottom > innerHeight * .5);
+  fab.classList.toggle("show", hero.getBoundingClientRect().bottom < 60 && contact.getBoundingClientRect().top > innerHeight * .5);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
 </html>

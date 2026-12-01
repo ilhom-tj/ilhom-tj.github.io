@@ -280,7 +280,7 @@
   @media (max-width: 900px) {
     :root { --pw: min(31vw, 20vh); }
     .work { flex-direction: column; }
-    .stage-col { order: -1; width: 100%; height: 50vh; z-index: 5; background: linear-gradient(var(--bg) 82%, transparent); }
+    .stage-col { order: -1; width: 100%; height: 50vh; z-index: 5; overflow: hidden; background: linear-gradient(var(--bg) 82%, transparent); }
     .texts { width: 100%; padding: 0 20px; }
     .proj { min-height: 70vh; padding: 3vh 0 8vh; justify-content: flex-start; }
     .proj .appicon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 12px; }
@@ -299,6 +299,61 @@
     .scroll { display: none; }
     .fab { top: 14px; right: 14px; padding: 9px 16px; font-size: 13px; }
   }
+  /* ---------- Ещё проекты: сетка карточек ---------- */
+  .more { padding: 120px 8vw 20px; }
+  .more-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .pcard { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 24px; background: #ffffff05; border: 1px solid var(--line);
+    text-align: left; color: inherit; font: inherit; cursor: pointer; overflow: hidden; isolation: isolate;
+    transition: transform .4s cubic-bezier(.2, .9, .1, 1), border-color .3s, background .3s; }
+  .pcard::before { content: ""; position: absolute; inset: auto -30% -60% auto; width: 80%; aspect-ratio: 1; border-radius: 50%; z-index: -1;
+    background: radial-gradient(var(--a), transparent 65%); opacity: .14; transition: opacity .4s, transform .6s; }
+  .pcard:hover { transform: translateY(-4px); border-color: #ffffff2e; background: #ffffff08; }
+  .pcard:hover::before { opacity: .32; transform: scale(1.15); }
+  .pcard .top { display: flex; align-items: center; gap: 14px; }
+  .pcard img { width: 52px; height: 52px; border-radius: 14px; background: #fff; object-fit: cover; flex: none; box-shadow: 0 12px 26px -12px var(--b); }
+  .pcard h3 { font-size: 18px; letter-spacing: -.01em; }
+  .pcard .tg { color: var(--muted); font-size: 14px; line-height: 1.45; flex: 1; }
+  .pcard .bt { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+  .pcard .bt b { font-weight: 700; color: #c4c4d0; }
+  .pcard .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--text); }
+  .pcard .go i { font-style: normal; transition: transform .3s; } .pcard:hover .go i { transform: translateX(4px); }
+  .pcard .kind { margin: 0; align-self: flex-start; }
+
+  /* ---------- Окно проекта ---------- */
+  .pm { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; visibility: hidden; }
+  .pm.open { visibility: visible; }
+  .pm-back { position: absolute; inset: 0; background: #05050ab8; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity .35s; }
+  .pm.open .pm-back { opacity: 1; }
+  .pm-card { position: relative; width: min(1040px, 100%); max-height: calc(100vh - 48px); overflow: auto; overscroll-behavior: contain; border-radius: 30px; overflow-anchor: none;
+    background: #101017; border: 1px solid #ffffff1a; box-shadow: 0 50px 120px -30px #000;
+    opacity: 0; transform: translateY(30px) scale(.96); transition: opacity .35s, transform .5s cubic-bezier(.2, 1, .2, 1); }
+  .pm.open .pm-card { opacity: 1; transform: none; }
+  .pm-x { position: absolute; top: 16px; right: 16px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #ffffff0d;
+    color: var(--text); font-size: 15px; cursor: pointer; transition: background .2s, transform .3s; }
+  .pm-x:hover { background: #ffffff1f; transform: rotate(90deg); }
+  .pm-body { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; }
+  .pm-stage { position: relative; align-self: stretch; display: flex; justify-content: center; align-items: center; gap: 4%; padding: 48px 24px; overflow: hidden; --mw: min(215px, 18vw); }
+  .pm-stage::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; filter: blur(60px); opacity: .5;
+    background: radial-gradient(circle at 35% 40%, var(--a), transparent 60%), radial-gradient(circle at 65% 60%, var(--b), transparent 60%); }
+  .mphone { position: relative; width: var(--mw); aspect-ratio: 9 / 19.5; border-radius: calc(var(--mw) * .17); background: #0a0a0c; padding: calc(var(--mw) * .032);
+    box-shadow: 0 0 0 1.5px #34343c, inset 0 0 0 1.5px #2a2a30, 0 40px 80px -30px #000; transition: transform .7s cubic-bezier(.2, 1, .2, 1); }
+  .mphone::before { content: ""; position: absolute; z-index: 2; top: calc(var(--mw) * .062); left: 50%; width: 31%; height: calc(var(--mw) * .088); transform: translateX(-50%); background: #000; border-radius: 99px; }
+  .mphone div { width: 100%; height: 100%; border-radius: calc(var(--mw) * .14); overflow: hidden; background: #000; }
+  .mphone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mphone:first-child { transform: translateY(-14px) rotate(-3deg) translateX(20px); }
+  .mphone:last-child { transform: translateY(18px) rotate(3deg) translateX(-20px); }
+  .pm.open .mphone:first-child { transform: translateY(-14px) rotate(-3deg); }
+  .pm.open .mphone:last-child { transform: translateY(18px) rotate(3deg); }
+  .pm-info { padding: 48px 48px 44px 16px; }
+  .pm-info .appicon { width: 52px; height: 52px; border-radius: 14px; background: #fff; object-fit: cover; box-shadow: 0 14px 30px -12px var(--b); }
+  .pm-info .kind { margin: 18px 0 0; }
+  .pm-info h2 { font-family: Unbounded, sans-serif; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; letter-spacing: -.04em; margin-top: 12px;
+    background: linear-gradient(100deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+  .pm-info .tagline { font-size: 17px; font-weight: 600; margin-top: 8px; }
+  .pm-info p { color: var(--muted); font-size: 15.5px; line-height: 1.65; margin-top: 14px; }
+  .pm-info .facts { margin-top: 16px; } .pm-info .facts li { font-size: 14.5px; }
+  body.lock { overflow: hidden; }
+
   /* ---------- Переключатель языка и приложения в опыте ---------- */
   .langsw { position: fixed; top: 20px; left: 24px; z-index: 41; display: flex; padding: 4px; border-radius: 999px; background: #14141bcc;
     border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
@@ -315,6 +370,15 @@
   .job-app em { font-style: normal; color: var(--muted); margin-left: 4px; transition: transform .25s; display: inline-block; }
   .job-app:hover em { transform: translateX(3px); color: var(--text); }
   @media (max-width: 900px) { .langsw { top: 14px; left: 14px; } .job-apps { flex-direction: row; flex-wrap: wrap; margin-top: 14px; } }
+  @media (max-width: 900px) {
+    .more { padding: 80px 20px 10px; }
+    .more-grid { grid-template-columns: 1fr; margin-top: 32px; }
+    .pm { padding: 0; align-items: end; }
+    .pm-card { max-height: 92vh; border-radius: 26px 26px 0 0; transform: translateY(60px); }
+    .pm-body { grid-template-columns: 1fr; }
+    .pm-stage { --mw: min(38vw, 165px); padding: 44px 16px 20px; }
+    .pm-info { padding: 8px 22px 36px; }
+  }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -351,6 +415,20 @@
   </div>
 </section>
 
+<section class="more" id="more">
+  <div class="sec-kicker reveal" data-i18n="moreKicker">Ещё проекты</div>
+  <h2 class="sec-title reveal" data-i18n="moreTitle">Другие <em>приложения</em></h2>
+  <div class="more-grid" id="moreGrid"></div>
+</section>
+
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-back" data-close></div>
+  <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="pm-x" data-close aria-label="Close">✕</button>
+    <div class="pm-body" id="pmBody"></div>
+  </div>
+</div>
+
 <section class="exp" id="experience">
   <div class="sec-kicker reveal" data-i18n="expKicker">Опыт</div>
   <h2 class="sec-title reveal" data-i18n="expTitle">6+ лет <em>в продакшене</em></h2>
@@ -381,7 +459,7 @@
    ================================================================== */
 const PROJECTS = [
   {
-    name: "BurbleMe", icon: "img/icons/burbleme.png", badge: 3, kind: "prod",
+    name: "BurbleMe", icon: "img/icons/burbleme.png", badge: 3, kind: "prod", flagship: true,
     tagline: { ru: "Приложение для парашютистов и дропзон", en: "App for skydivers and dropzones" },
     company: "BurbleSoftware", period: { ru: "Дек 2023 — сейчас", en: "Dec 2023 — present" },
     a: "#22d3ee", b: "#0e7490",
@@ -394,20 +472,7 @@ const PROJECTS = [
     screens: [{ img: "img/burbleme-1.webp" }, { img: "img/burbleme-2.webp" }],
   },
   {
-    name: { ru: "Мой Tcell", en: "My Tcell" }, icon: "img/icons/mytcell.png", kind: "prod",
-    tagline: { ru: "Приложение оператора связи", en: "Mobile operator app" },
-    company: "Tcell", period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
-    a: "#c026d3", b: "#7c3aed",
-    desc: { ru: "Официальное приложение Tcell: баланс и детали тарифа, остатки интернета, минут и SMS, история пополнений и расходов, мини-приложения.",
-            en: "The official Tcell app: balance and plan details, remaining data, minutes and SMS, top-up and spending history, mini-apps." },
-    facts: { ru: ["Клиентские фичи и логика приложения на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Работа с backend-командой над фичами и релизами"],
-             en: ["Client features and app logic in Kotlin and Java", "Android UI and backend API integration", "Fixing production issues, stability and UX", "Working with the backend team on features and releases"] },
-    stack: ["Kotlin", "Java", "Android SDK", "REST API"],
-    links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.tcell.odp"]],
-    screens: [{ img: "img/mytcell-1.webp" }, { img: "img/mytcell-2.webp" }],
-  },
-  {
-    name: "ICB Mobile", icon: "img/icons/icb.png", kind: "prod",
+    name: "ICB Mobile", icon: "img/icons/icb.png", kind: "prod", flagship: true,
     tagline: { ru: "Мобильный банк", en: "Mobile banking" },
     company: { ru: "Vacuum Agency · клиент ICB Bank", en: "Vacuum Agency · client ICB Bank" }, period: { ru: "2025 — сейчас", en: "2025 — present" },
     a: "#ef4444", b: "#9f1239",
@@ -418,6 +483,19 @@ const PROJECTS = [
     stack: ["Kotlin", "OTP", "Biometric / Face ID", "REST API"],
     links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.fmfb.mobile"]],
     screens: [{ img: "img/icb-1.webp" }, { img: "img/icb-2.webp" }],
+  },
+  {
+    name: { ru: "Мой Tcell", en: "My Tcell" }, icon: "img/icons/mytcell.png", kind: "prod", flagship: true,
+    tagline: { ru: "Приложение оператора связи", en: "Mobile operator app" },
+    company: "Tcell", period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
+    a: "#c026d3", b: "#7c3aed",
+    desc: { ru: "Официальное приложение Tcell: баланс и детали тарифа, остатки интернета, минут и SMS, история пополнений и расходов, мини-приложения.",
+            en: "The official Tcell app: balance and plan details, remaining data, minutes and SMS, top-up and spending history, mini-apps." },
+    facts: { ru: ["Клиентские фичи и логика приложения на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Работа с backend-командой над фичами и релизами"],
+             en: ["Client features and app logic in Kotlin and Java", "Android UI and backend API integration", "Fixing production issues, stability and UX", "Working with the backend team on features and releases"] },
+    stack: ["Kotlin", "Java", "Android SDK", "REST API"],
+    links: [["Google Play ↗", "https://play.google.com/store/apps/details?id=tj.tcell.odp"]],
+    screens: [{ img: "img/mytcell-1.webp" }, { img: "img/mytcell-2.webp" }],
   },
   {
     name: "Avrang", icon: "img/icons/avrang.png", kind: "prod",
@@ -495,9 +573,9 @@ const PROJECTS = [
   },
 ];
 
-// apps — индексы проектов в PROJECTS, которые показываются рядом с местом работы
+// apps — индексы проектов в PROJECTS, которые показываются рядом с местом работы (флагманские прокручивают к секции, остальные открывают окно)
 const EXPERIENCE = [
-  { company: "Vacuum Agency", apps: [2], role: "Senior Android Developer", period: { ru: "2025 — сейчас", en: "2025 — present" },
+  { company: "Vacuum Agency", apps: [1], role: "Senior Android Developer", period: { ru: "2025 — сейчас", en: "2025 — present" },
     points: { ru: ["Разработка, поддержка и сопровождение мобильных проектов клиентов агентства", "Поддержка существующих Android-проектов: багфиксы и продакшн-инциденты", "Новые фичи и улучшения по требованиям клиентов и продукта", "Интеграция REST API, систем аутентификации, сторонних SDK и сервисов", "Повышение стабильности, сопровождение релизов, анализ требований с клиентами"],
               en: ["Developing, supporting and maintaining mobile projects for agency clients", "Supporting existing Android projects: bug fixes and production incidents", "New features and improvements based on client and product requirements", "Integrating REST APIs, authentication systems, third-party SDKs and services", "Improving stability, supporting releases, analyzing requirements with clients"] },
     client: { title: { ru: "Клиентский проект — ICB Bank", en: "Client project — ICB Bank" },
@@ -507,7 +585,7 @@ const EXPERIENCE = [
   { company: "BurbleSoftware", apps: [0], role: "Senior Android Developer · BurbleMe", period: { ru: "Дек 2023 — сейчас", en: "Dec 2023 — present" },
     points: { ru: ["Разработка и поддержка BurbleMe — продакшн-приложения для парашютистов", "Android-фичи на Kotlin и Jetpack Compose, современная архитектура", "Room, Hilt, Retrofit, Moshi, WorkManager и Firebase", "Геолокация, обработка авиационных и погодных данных", "OAuth, сторонние сервисы и платежи (MX Merchant)", "Разбор продакшн-проблем, стабильность, код-ревью"],
               en: ["Developing and supporting BurbleMe, a production app for skydivers", "Android features in Kotlin and Jetpack Compose, modern architecture", "Room, Hilt, Retrofit, Moshi, WorkManager and Firebase", "Geolocation, aviation and weather data processing", "OAuth, third-party services and payments (MX Merchant)", "Production issue investigation, stability, code review"] } },
-  { company: "Tcell", apps: [1], role: { ru: "Android Developer · приложение оператора", en: "Android Developer · operator app" }, period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
+  { company: "Tcell", apps: [2], role: { ru: "Android Developer · приложение оператора", en: "Android Developer · operator app" }, period: { ru: "Сен 2022 — Дек 2023", en: "Sep 2022 — Dec 2023" },
     points: { ru: ["Разработка и поддержка приложения телеком-оператора", "Клиентские фичи и логика на Kotlin и Java", "Android UI и интеграция backend API", "Исправление продакшн-проблем, стабильность и UX", "Совместная работа с backend-командой над фичами и релизами"],
               en: ["Developing and supporting a telecom operator app", "Client features and logic in Kotlin and Java", "Android UI and backend API integration", "Fixing production issues, stability and UX", "Working with the backend team on features and releases"] } },
   { company: "Davydov Consulting", apps: [6], role: { ru: "Android Developer · удалённо, Лондон", en: "Android Developer · remote, London" }, period: { ru: "Дек 2021 — Ноя 2022", en: "Dec 2021 — Nov 2022" },
@@ -544,6 +622,9 @@ const I18N = {
   heroP: { ru: "6+ лет делаю и поддерживаю продакшн-приложения на Kotlin, Java и Jetpack Compose: банкинг, телеком и агентские проекты. Также пишу под iOS на Swift и SwiftUI.",
            en: "6+ years building and maintaining production apps with Kotlin, Java and Jetpack Compose: banking, telecom and agency projects. I also build for iOS with Swift and SwiftUI." },
   viewWork: { ru: "Смотреть проекты ↓", en: "View projects ↓" },
+  moreKicker: { ru: "Ещё проекты", en: "More projects" },
+  moreTitle: { ru: "Другие <em>приложения</em>", en: "Other <em>apps</em>" },
+  details: { ru: "Подробнее", en: "Details" },
   cv: { ru: "Скачать CV", en: "Download CV" },
   cvShort: { ru: "CV (PDF)", en: "CV (PDF)" },
   scroll: { ru: "Листайте, чтобы посмотреть проекты", en: "Scroll to see the projects" },
@@ -574,12 +655,14 @@ let lang = (() => {
 const t = v => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
 
 /* ================== Сборка страницы ================== */
-const N = PROJECTS.length;
+const FLAG = PROJECTS.filter(p => p.flagship);          // проекты для скролл-секций с телефонами
+const MORE = PROJECTS.filter(p => !p.flagship);          // остальные — карточки и окно с подробностями
+const N = FLAG.length;
 const pad = n => String(n).padStart(2, "0");
 const texts = document.getElementById("texts"), nav = document.getElementById("nav"), apps = document.getElementById("apps");
 const timeline = document.getElementById("timeline"), skills = document.getElementById("skills"), langsw = document.getElementById("langsw");
 const renderScreen = s => `<img src="${s.img}" alt="">`;
-const mk = (el, idx) => { el.innerHTML = PROJECTS.map(p => `<div class="scr" style="--a:${p.a};--b:${p.b}">${renderScreen(p.screens[idx])}</div>`).join(""); return [...el.children]; };
+const mk = (el, idx) => { el.innerHTML = FLAG.map(p => `<div class="scr" style="--a:${p.a};--b:${p.b}">${renderScreen(p.screens[idx])}</div>`).join(""); return [...el.children]; };
 const scrA = mk(document.getElementById("screenA"), 0), scrB = mk(document.getElementById("screenB"), 1);
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .15 });
 let secs = [], navLinks = [], active = -1;
@@ -592,7 +675,7 @@ function render() {
   [...langsw.children].forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   document.querySelectorAll("[data-cv]").forEach(a => { a.href = `cv/Ilhomjon_Rahimov_CV_${lang.toUpperCase()}.pdf`; });
 
-  texts.innerHTML = PROJECTS.map((p, i) => `
+  texts.innerHTML = FLAG.map((p, i) => `
   <article class="proj" style="--a:${p.a};--b:${p.b}">
     <img class="appicon rv" src="${p.icon}" alt="" loading="lazy">
     <div class="num rv">${pad(i + 1)} / ${pad(N)}<span class="kind ${p.kind === "lab" ? "lab" : ""}">${t(I18N[p.kind])}</span></div>
@@ -606,13 +689,22 @@ function render() {
   </article>`).join("");
   secs = [...texts.querySelectorAll(".proj")];
 
-  nav.innerHTML = PROJECTS.map((p, i) => `<a href="#" data-i="${i}"><i></i>${t(p.name)}</a>`).join("");
+  nav.innerHTML = FLAG.map(p => `<a href="#" data-i="${PROJECTS.indexOf(p)}"><i></i>${t(p.name)}</a>`).join("");
   navLinks = [...nav.children];
 
   apps.innerHTML = `<div class="apps-title">${t(I18N.myApps)}</div>` + PROJECTS.map((p, i) => `
   <a class="app" href="#" data-i="${i}" style="--a:${p.a};--b:${p.b};animation-delay:${.45 + i * .08}s">
     <div class="fl" style="animation-delay:${-i * .8}s"><div class="ic img"><img src="${p.icon}" alt="">${p.badge ? `<b class="badge">${p.badge}</b>` : ""}</div></div>
     <span>${t(p.name)}</span></a>`).join("");
+
+  document.getElementById("moreGrid").innerHTML = MORE.map(p => `
+  <button class="pcard reveal" type="button" data-i="${PROJECTS.indexOf(p)}" style="--a:${p.a};--b:${p.b}">
+    <div class="top"><img src="${p.icon}" alt="" loading="lazy"><div><h3>${t(p.name)}</h3></div></div>
+    <span class="kind ${p.kind === "lab" ? "lab" : ""}">${t(I18N[p.kind])}</span>
+    <div class="tg">${t(p.tagline)}</div>
+    <div class="bt"><b>${p.company ? `${t(p.company)} · ${t(p.period)}` : ""}</b><span class="go">${t(I18N.details)} <i>→</i></span></div>
+  </button>`).join("");
+  if (pmOpen !== null) openProject(pmOpen, true);
 
   timeline.innerHTML = EXPERIENCE.map(j => {
     const jobApps = (j.apps || []).map(i => { const p = PROJECTS[i];
@@ -630,21 +722,59 @@ function render() {
      <div class="sk reveal edu"><h4>${t(I18N.edu)}</h4><b>${t(I18N.uni)}</b><span>${t(I18N.uniSub)}</span></div>
      <div class="sk reveal"><h4>${t(I18N.strengths)}</h4><div>${t(STRENGTHS).map(x => `<span>${x}</span>`).join("")}</div></div>`;
 
-  [...timeline.children, ...skills.children].forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
+  [...document.getElementById("moreGrid").children, ...timeline.children, ...skills.children].forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
   active = -1;
 }
 
-document.querySelectorAll("#experience > .reveal, #contact .reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
+document.querySelectorAll("#more > .reveal, #experience > .reveal, #contact .reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + "s"; ro.observe(el); });
+/* ================== Окно проекта ================== */
+const pm = document.getElementById("pm"), pmBody = document.getElementById("pmBody");
+let pmOpen = null, pmReturn = null;
+function openProject(i, refresh) {
+  const p = PROJECTS[i];
+  pmBody.style.cssText = `--a:${p.a};--b:${p.b}`;
+  pmBody.innerHTML = `
+    <div class="pm-stage">${p.screens.map(s => `<div class="mphone"><div><img src="${s.img}" alt=""></div></div>`).join("")}</div>
+    <div class="pm-info">
+      <img class="appicon" src="${p.icon}" alt="">
+      <div><span class="kind ${p.kind === "lab" ? "lab" : ""}">${t(I18N[p.kind])}</span></div>
+      <h2 id="pmTitle">${t(p.name)}</h2>
+      <div class="tagline">${t(p.tagline)}</div>
+      ${p.company ? `<div class="meta">${t(p.company)} · ${t(p.period)}</div>` : ""}
+      <p>${t(p.desc)}</p>
+      ${p.facts ? `<ul class="facts">${t(p.facts).map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
+      ${p.stack ? `<div class="chips">${p.stack.map(s => `<span>${t(s)}</span>`).join("")}</div>` : ""}
+      ${p.links ? `<div class="links">${p.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
+    </div>`;
+  if (refresh) return;
+  pmOpen = i; pmReturn = document.activeElement;
+  pm.querySelector(".pm-card").scrollTop = 0;
+  pm.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+  requestAnimationFrame(() => { pm.classList.add("open"); });
+  setTimeout(() => { const c = pm.querySelector(".pm-card"); const y = c.scrollTop; pm.querySelector(".pm-x").focus({ preventScroll: true }); c.scrollTop = y; }, 520);
+}
+function closeProject() {
+  if (pmOpen === null) return;
+  pmOpen = null; pm.classList.remove("open"); pm.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lock");
+  if (pmReturn) pmReturn.focus({ preventScroll: true });
+}
+pm.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeProject(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
+
 render();
 
-// Переход к секции проекта из боковой навигации, сетки приложений и карточек опыта
+// Флагманские проекты — прокрутка к секции, остальные — окно с подробностями
 const goTo = e => {
   const a = e.target.closest("[data-i]"); if (!a) return; e.preventDefault();
-  secs[a.dataset.i].scrollIntoView({ behavior: "smooth", block: "center" });
+  const i = +a.dataset.i, f = FLAG.indexOf(PROJECTS[i]);
+  if (f >= 0) secs[f].scrollIntoView({ behavior: "smooth", block: "center" }); else openProject(i);
 };
 nav.addEventListener("click", goTo);
 apps.addEventListener("click", goTo);
 timeline.addEventListener("click", goTo);
+document.getElementById("moreGrid").addEventListener("click", goTo);
 langsw.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || b.dataset.l === lang) return;
   // Сохраняем позицию: запоминаем элемент у верха экрана и возвращаемся к нему после перерисовки
@@ -709,7 +839,7 @@ function tick() {
   phoneA.style.opacity = phoneB.style.opacity = .2 + .8 * e;
 
   // Цвет свечения плавно перетекает между проектами
-  const gi = Math.floor(qa), gt = qa - gi, P0 = PROJECTS[gi], P1 = PROJECTS[Math.min(N - 1, gi + 1)];
+  const gi = Math.floor(qa), gt = qa - gi, P0 = FLAG[gi], P1 = FLAG[Math.min(N - 1, gi + 1)];
   glow.style.background = `radial-gradient(circle at 35% 40%, ${mix(P0.a, P1.a, gt)}, transparent 60%), radial-gradient(circle at 65% 60%, ${mix(P0.b, P1.b, gt)}, transparent 60%)`;
 
   const act = Math.round(x);
